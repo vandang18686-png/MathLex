@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#122638">
+  <meta name="description" content="Tra cứu thuật ngữ Toán song ngữ lớp 10–12, đối chiếu IPA Anh–Mỹ và Anh–Anh, nghe cách đọc thuật ngữ và câu ví dụ.">
+  <title>MathLex · Từ điển Toán Anh–Việt</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="entries.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="speaker-icon" viewBox="0 0 24 24"><path d="M4 10h4l4-4v12l-4-4H4zM15 9a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10"/></symbol>
+    <symbol id="pause-icon" viewBox="0 0 24 24"><path d="M9 6v12m6-12v12"/></symbol>
+    <symbol id="book-icon" viewBox="0 0 24 24"><path d="M12 6c-2-2-5-2-8-2v15c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zm0 0v15"/></symbol>
+    <symbol id="bookmark-icon" viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z"/></symbol>
+    <symbol id="arrow-icon" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="close-icon" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="help-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.8 2.8 0 0 1 5.4.8c0 2-2.7 2.2-2.7 4.2m0 2.7h.01"/></symbol>
+  </svg>
+  <a class="skip-link" href="#glossary">Đến bảng thuật ngữ</a>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a class="brand" href="./" aria-label="MathLex, trang chính">
+        <span class="brand-mark" aria-hidden="true">∑</span>
+        <span>MathLex</span>
+      </a>
+      <nav aria-label="Menu chính">
+        <button id="help" class="nav-button" type="button"><svg class="icon" aria-hidden="true"><use href="#help-icon"/></svg><span>Hướng dẫn</span></button>
+        <button id="saved" class="nav-button saved-button" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#bookmark-icon"/></svg><span>Đã lưu</span><span id="saved-count" class="saved-count" hidden></span></button>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="container hero" aria-labelledby="main-title">
+      <div class="hero-content">
+        <p class="hero-label"><svg class="icon" aria-hidden="true"><use href="#book-icon"/></svg> TỪ ĐIỂN SONG NGỮ TOÁN THPT</p>
+        <h1 id="main-title">Thuật ngữ Toán<br><em>Anh–Việt</em></h1>
+        <p class="hero-intro">Tra cứu thuật ngữ lớp 10–12, đối chiếu phiên âm Anh–Mỹ và Anh–Anh, nghe cách đọc từng từ và câu ví dụ.</p>
+        <div class="hero-meta"><span><strong id="total-count">644</strong> mục thuật ngữ</span><span><strong id="lesson-count">79</strong> bài học</span></div>
+      </div>
+      <img class="hero-art" src="assets/hero.webp" alt="" width="900" height="600" fetchpriority="high">
+    </section>
+    <section class="container glossary" id="glossary" aria-labelledby="glossary-title">
+      <div class="search-panel">
+        <form id="search-form" role="search">
+          <label class="search-box">
+            <span class="sr-only">Tìm theo thuật ngữ tiếng Anh, nghĩa tiếng Việt hoặc tên bài</span>
+            <svg class="icon search-icon" aria-hidden="true"><use href="#search-icon"/></svg>
+            <input type="search" id="query" placeholder="Tìm từ, ví dụ: median, trung vị, đạo hàm…" autocomplete="off">
+            <kbd aria-hidden="true">/</kbd>
+          </label>
+        </form>
+        <div class="filters">
+          <div class="grade-tabs" role="group" aria-label="Chọn khối lớp">
+            <button type="button" data-grade="" aria-pressed="true">Tất cả</button>
+            <button type="button" data-grade="10" aria-pressed="false">Lớp 10</button>
+            <button type="button" data-grade="11" aria-pressed="false">Lớp 11</button>
+            <button type="button" data-grade="12" aria-pressed="false">Lớp 12</button>
+          </div>
+          <label class="lesson-filter">
+            <span class="sr-only">Lọc theo bài học</span>
+            <select id="lesson"><option value="">Tất cả bài học</option></select>
+          </label>
+        </div>
+      </div>
+      <div class="result-heading">
+        <div>
+          <h2 id="glossary-title" tabindex="-1">Bảng thuật ngữ</h2>
+          <p id="result-count" aria-live="polite"></p>
+        </div>
+        <label class="order-control"><span>Sắp xếp</span>
+          <select id="order"><option value="lesson">Theo bài học</option><option value="az">Tiếng Anh A–Z</option></select>
+        </label>
+      </div>
+      <div id="cards" class="cards"></div>
+      <div id="empty" class="empty" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#search-icon"/></svg>
+        <h3 id="empty-title"></h3>
+        <p id="empty-details"></p>
+        <button id="reset" type="button">Xem tất cả thuật ngữ</button>
+      </div>
+      <div class="more" id="more-wrap" hidden><button type="button" id="more">Xem thêm <svg class="icon" aria-hidden="true"><use href="#arrow-icon"/></svg></button></div>
+      <noscript>Bật JavaScript để tra cứu và phát âm thanh.</noscript>
+    </section>
+  </main>
+  <footer class="container footer">
+    <span class="footer-brand">MathLex</span>
+    <span>Toán THPT · IPA Anh–Mỹ và Anh–Anh · Âm thanh giọng Anh–Mỹ tổng hợp</span>
+  </footer>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <form method="dialog"><button class="icon-button close-dialog" aria-label="Đóng hướng dẫn"><svg class="icon" aria-hidden="true"><use href="#close-icon"/></svg></button></form>
+    <h2 id="guide-title">Cách tra cứu và nghe</h2>
+    <p>Tìm bằng tiếng Anh hoặc tiếng Việt. Thầy cô và học sinh có thể lọc theo lớp, chọn bài học và lưu từ bằng biểu tượng đánh dấu.</p>
+    <p>Nút loa ở đầu thẻ phát thuật ngữ. Nút loa dưới phần <strong>Ví dụ</strong> phát cả câu tiếng Anh. Các bản thu dùng giọng Anh–Mỹ tổng hợp.</p>
+    <p><strong>US</strong> là phiên âm Anh–Mỹ và <strong>UK</strong> là phiên âm Anh–Anh. Dấu <span class="ipa">ˈ</span> đứng trước âm tiết mang trọng âm chính.</p>
+  </dialog>
+  <p id="audio-status" class="audio-status" role="status" hidden></p>
+  <audio id="player" preload="none"></audio>
+</body>
+</html>
