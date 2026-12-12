@@ -10,6 +10,8 @@
   <link rel="stylesheet" href="style.css">
   <script defer src="entries.js"></script>
   <script defer src="app.js"></script>
+  <script defer src="challenge-data.js"></script>
+  <script defer src="challenge.js"></script>
 </head>
 <body>
   <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -23,6 +25,7 @@
       <path d="M8.5 4.5v15"/>
     </symbol>
     <symbol id="study-icon" viewBox="0 0 24 24"><rect x="5" y="7" width="15" height="12" rx="2"/><path d="M16 3H5a2 2 0 0 0-2 2v10m6-3h7m-7 3h4"/></symbol>
+    <symbol id="challenge-icon" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-12h-7l1-8z"/></symbol>
     <symbol id="book-icon" viewBox="0 0 24 24"><path d="M12 6c-2-2-5-2-8-2v15c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zm0 0v15"/></symbol>
     <symbol id="bookmark-icon" viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z"/></symbol>
     <symbol id="arrow-icon" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
@@ -49,6 +52,7 @@
       <div class="container">
         <a href="#glossary" id="glossary-link" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#search-icon"/></svg>Tra cứu</a>
         <a href="#flashcards" id="study-link"><svg class="icon" aria-hidden="true"><use href="#study-icon"/></svg>Thẻ ghi nhớ</a>
+        <a href="#challenge" id="challenge-link"><svg class="icon" aria-hidden="true"><use href="#challenge-icon"/></svg>Thử thách</a>
       </div>
     </nav>
     <section class="container workspace" id="glossary" aria-labelledby="glossary-title">
@@ -188,6 +192,73 @@
         </div>
       </div>
       <noscript>Bật JavaScript để học với thẻ ghi nhớ.</noscript>
+    </section>
+    <section class="container challenge" id="challenge" aria-labelledby="challenge-title" hidden>
+      <div class="challenge-heading">
+        <h2 id="challenge-title">Thử thách Toán bằng tiếng Anh</h2>
+        <p>Đọc đề tiếng Anh, chọn đáp án và xem cách giải.</p>
+      </div>
+      <form class="challenge-sheet challenge-setup" id="challenge-setup">
+        <div class="challenge-setting">
+          <label for="challenge-grade">Khối lớp</label>
+          <select id="challenge-grade">
+            <option value="">Cả 3 khối</option>
+            <option value="10">Lớp 10</option>
+            <option value="11">Lớp 11</option>
+            <option value="12">Lớp 12</option>
+          </select>
+        </div>
+        <div class="challenge-setting">
+          <label for="challenge-length">Số câu mỗi lượt</label>
+          <select id="challenge-length">
+            <option value="5">5 câu</option>
+            <option value="10">10 câu</option>
+          </select>
+        </div>
+        <button class="study-button challenge-primary" type="submit">Bắt đầu thử thách</button>
+      </form>
+      <div class="challenge-sheet" id="challenge-runner" hidden>
+        <div class="challenge-toolbar">
+          <div class="challenge-meter">
+            <p id="challenge-position"></p>
+            <progress id="challenge-progress" value="0" max="5" aria-label="Số câu đã trả lời"></progress>
+          </div>
+          <p class="challenge-timer">Thời gian <span id="challenge-time">00:00</span></p>
+          <button class="study-button" type="button" id="challenge-cancel">Chọn lượt mới</button>
+        </div>
+        <p class="challenge-topic"><span id="challenge-topic"></span><span id="challenge-topic-name" lang="en"></span></p>
+        <h3 id="challenge-question" lang="en" tabindex="-1"></h3>
+        <form id="challenge-answer-form">
+          <fieldset class="challenge-options">
+            <legend class="sr-only">Chọn đáp án</legend>
+            <div id="challenge-answers"></div>
+          </fieldset>
+          <div class="challenge-actions">
+            <button id="challenge-hint-toggle" class="study-button" type="button" aria-controls="challenge-hint" aria-expanded="false">Xem gợi ý</button>
+            <button id="challenge-check" class="study-button challenge-primary" type="submit" disabled>Kiểm tra đáp án</button>
+          </div>
+          <p class="challenge-hint" id="challenge-hint" hidden></p>
+          <div class="challenge-feedback" id="challenge-feedback" hidden>
+            <h4 id="challenge-answer-status" tabindex="-1"></h4>
+            <p>Đáp án đúng là <strong id="challenge-correct-answer" lang="en"></strong></p>
+            <p id="challenge-explanation"></p>
+          </div>
+          <button id="challenge-next" class="study-button challenge-primary" type="button" hidden>Câu tiếp theo</button>
+        </form>
+      </div>
+      <div class="challenge-sheet challenge-summary" id="challenge-summary" hidden>
+        <h3 id="challenge-summary-title" tabindex="-1">Kết quả thử thách</h3>
+        <dl>
+          <div><dt>Số câu đúng</dt><dd id="challenge-score"></dd></div>
+          <div><dt>Thời gian</dt><dd id="challenge-duration"></dd></div>
+        </dl>
+        <details id="challenge-review">
+          <summary>Xem lại các câu chưa đúng</summary>
+          <ol id="challenge-review-list"></ol>
+        </details>
+        <button id="challenge-restart" class="study-button challenge-primary" type="button">Thử lượt mới</button>
+      </div>
+      <noscript>Bật JavaScript để làm thử thách.</noscript>
     </section>
   </main>
   <p id="audio-status" class="audio-status" role="status" hidden></p>

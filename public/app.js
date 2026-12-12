@@ -344,12 +344,16 @@
 
     function switchMode() {
       const studying = location.hash === '#flashcards';
-      if (studyView.hidden === studying) stopPlayback();
+      const challenging = location.hash === '#challenge';
+      const lookingUp = !studying && !challenging;
+      if (studyView.hidden === studying || glossaryView.hidden === lookingUp) stopPlayback();
       studyView.hidden = !studying;
-      glossaryView.hidden = studying;
-      byId('search-form').hidden = studying;
-      byId('glossary-link').setAttribute('aria-current', studying ? 'false' : 'page');
+      glossaryView.hidden = !lookingUp;
+      byId('challenge').hidden = !challenging;
+      byId('search-form').hidden = !lookingUp;
+      byId('glossary-link').setAttribute('aria-current', lookingUp ? 'page' : 'false');
       byId('study-link').setAttribute('aria-current', studying ? 'page' : 'false');
+      byId('challenge-link').setAttribute('aria-current', challenging ? 'page' : 'false');
       if (studying) renderStudy();
     }
 
@@ -428,7 +432,7 @@
     search.focus();
   });
   document.addEventListener('keydown', (event) => {
-    if (location.hash !== '#flashcards' && event.key === '/' && !event.altKey && !event.ctrlKey && !event.metaKey &&
+    if (!byId('search-form').hidden && event.key === '/' && !event.altKey && !event.ctrlKey && !event.metaKey &&
         !['INPUT','SELECT','TEXTAREA'].includes(event.target.tagName) &&
         !event.target.isContentEditable) {
       event.preventDefault();
