@@ -8,6 +8,7 @@
   const player = byId('player');
   const audioStatus = byId('audio-status');
   const voice = byId('voice');
+  const studyVoice = byId('study-voice');
   const limitStep = 18;
   const saved = loadSaved();
   const collator = new Intl.Collator('en', { sensitivity: 'base', numeric: true });
@@ -20,6 +21,7 @@
   } catch {
     voice.value = 'us';
   }
+  studyVoice.value = voice.value;
   let active = null;
   let feedbackTimer;
 
@@ -128,7 +130,7 @@
   }
 
   function updateAudioButtons() {
-    for (const button of cards.querySelectorAll('[data-audio]')) {
+    for (const button of document.querySelectorAll('[data-audio]')) {
       const entry = lookup.get(button.dataset.id);
       const field = button.dataset.audio;
       const playing = active === `${entry.id}-${field}`;
@@ -181,6 +183,142 @@
     button.title = isSaved ? 'Bỏ lưu' : 'Lưu thuật ngữ';
   });
 
+  function setupStudy() {
+    const chapters = [
+      ['I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số', 1, 5],
+      ['II. Vectơ và hệ tọa độ trong không gian', 6, 8],
+      ['III. Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm', 9, 10],
+      ['IV. Nguyên hàm và tích phân', 11, 13],
+      ['V. Phương pháp tọa độ trong không gian', 14, 17],
+      ['VI. Xác suất có điều kiện', 18, 19],
+    ].map(([name, first, last]) => ({
+      name,
+      entries: entries.filter(({ grade, lesson }) => grade === 12 && lesson >= first && lesson <= last),
+    }));
+    const ratings = new Map();
+    const chapterSelect = byId('study-chapter');
+    const studyView = byId('flashcards');
+    const glossaryView = byId('glossary');
+    const flip = byId('study-flip');
+    const answer = byId('study-answer');
+    const review = byId('study-review');
+    const showAll = byId('study-show-all');
+    const again = byId('study-again');
+    const known = byId('study-known');
+    const previous = byId('study-prev');
+    const next = byId('study-next');
+    let position = 0;
+    let reviewOnly = false;
+    let current;
+    let deck = [];
+
+    try {
+      const stored = JSON.parse(localStorage.getItem('mathlex-flashcard-ratings') || '{}');
+      for (const [id, rating] of Object.entries(stored)) {
+        if (lookup.get(id)?.grade === 12 && (rating === 'known' || rating === 'again')) ratings.set(id, rating);
+      }
+    } catch { /* Progress can still be kept for the current session. */ }
+
+    chapterSelect.replaceChildren(...chapters.map((chapter, i) => new Option(chapter.name, String(i))));
+
+    function setRevealed(revealed) {
+      answer.hidden = !revealed;
+      flip.setAttribute('aria-expanded', String(revealed));
+      byId('study-flip-label').textContent = revealed ? 'Úp thẻ' : 'Lật thẻ';
+    }
+
+    function stopPlayback() {
+      player.pause();
+      audioDone();
+    }
+
+    function renderStudy() {
+      const chapter = chapters[chapterSelect.selectedIndex];
+      const knownCount = chapter.entries.filter(({ id }) => ratings.get(id) === 'known').length;
+      deck = reviewOnly ? chapter.entries.filter(({ id }) => ratings.get(id) !== 'known') : chapter.entries;
+      position = Math.max(0, Math.min(position, deck.length - 1));
+      current = deck[position];
+      byId('study-progress').textContent = `Đã nhớ ${knownCount} / ${chapter.entries.length} thuật ngữ`;
+      review.setAttribute('aria-pressed', String(reviewOnly));
+      byId('study-deck').hidden = !current;
+      byId('study-empty').hidden = !!current;
+      if (!current) return;
+
+      byId('study-position').textContent = `Thẻ ${position + 1} / ${deck.length}`;
+      byId('study-term').textContent = current.term;
+      byId('study-meaning').textContent = current.vi;
+      byId('study-us').textContent = current.us;
+      byId('study-uk').textContent = current.uk;
+      byId('study-example').textContent = current.example;
+      byId('study-example-vi').textContent = current.exampleVi || '';
+      byId('study-term-audio').innerHTML = audioButton(current, 'term');
+      byId('study-example-audio').innerHTML = audioButton(current, 'example');
+      again.setAttribute('aria-pressed', String(ratings.get(current.id) === 'again'));
+      known.setAttribute('aria-pressed', String(ratings.get(current.id) === 'known'));
+      previous.disabled = position === 0;
+      next.disabled = position === deck.length - 1;
+    }
+
+    function moveTo(index) {
+      position = index;
+      stopPlayback();
+      setRevealed(false);
+      renderStudy();
+    }
+
+    function changeReview(enabled) {
+      reviewOnly = enabled;
+      moveTo(0);
+    }
+
+    function rate(rating) {
+      ratings.set(current.id, rating);
+      try { localStorage.setItem('mathlex-flashcard-ratings', JSON.stringify(Object.fromEntries(ratings))); }
+      catch { /* Progress can still be kept for the current session. */ }
+      if (reviewOnly && rating === 'known') {
+        moveTo(position);
+        (current ? flip : showAll).focus();
+      } else {
+        renderStudy();
+      }
+    }
+
+    function switchMode() {
+      const studying = location.hash === '#flashcards';
+      if (studyView.hidden === studying) stopPlayback();
+      studyView.hidden = !studying;
+      glossaryView.hidden = studying;
+      byId('search-form').hidden = studying;
+      byId('glossary-link').setAttribute('aria-current', studying ? 'false' : 'page');
+      byId('study-link').setAttribute('aria-current', studying ? 'page' : 'false');
+      if (studying) renderStudy();
+    }
+
+    chapterSelect.addEventListener('change', () => moveTo(0));
+    review.addEventListener('click', () => changeReview(!reviewOnly));
+    showAll.addEventListener('click', () => {
+      changeReview(false);
+      flip.focus();
+    });
+    flip.addEventListener('click', () => setRevealed(answer.hidden));
+    previous.addEventListener('click', () => {
+      moveTo(position - 1);
+      if (previous.disabled) flip.focus();
+    });
+    next.addEventListener('click', () => {
+      moveTo(position + 1);
+      if (next.disabled) flip.focus();
+    });
+    again.addEventListener('click', () => rate('again'));
+    known.addEventListener('click', () => rate('known'));
+    studyView.addEventListener('click', (event) => {
+      const audio = event.target.closest('[data-audio]');
+      if (audio) play(lookup.get(audio.dataset.id), audio.dataset.audio);
+    });
+    window.addEventListener('hashchange', switchMode);
+    switchMode();
+  }
+
   function resetLimit() {
     state.limit = limitStep;
     render();
@@ -216,22 +354,28 @@
     search.focus();
   });
   document.addEventListener('keydown', (event) => {
-    if (event.key === '/' && !event.altKey && !event.ctrlKey && !event.metaKey &&
+    if (location.hash !== '#flashcards' && event.key === '/' && !event.altKey && !event.ctrlKey && !event.metaKey &&
         !['INPUT','SELECT','TEXTAREA'].includes(event.target.tagName) &&
         !event.target.isContentEditable) {
       event.preventDefault();
       search.focus();
     }
   });
-  voice.addEventListener('change', () => {
+  function changeVoice(value) {
+    voice.value = value;
+    studyVoice.value = value;
     player.pause();
     audioDone();
-    try { localStorage.setItem('mathlex-voice', voice.value); }
+    try { localStorage.setItem('mathlex-voice', value); }
     catch { /* Preference lasts for the current page when storage is unavailable. */ }
-  });
+  }
+
+  voice.addEventListener('change', () => changeVoice(voice.value));
+  studyVoice.addEventListener('change', () => changeVoice(studyVoice.value));
   player.addEventListener('ended', audioDone);
   byId('total-count').textContent = String(entries.length);
   byId('lesson-count').textContent = String(lessons.length);
   populateLessons();
   render();
+  setupStudy();
 })();

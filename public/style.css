@@ -168,3 +168,65 @@ body:has(#voice option[value="uk"]:checked) .phonetics div:last-child dt {
   border-color: var(--blue);
   background: var(--blue);
 }
+
+.mode-nav { background: #fff; border-bottom: 1px solid var(--rule); }
+.mode-nav .container { display: flex; align-items: center; gap: 22px; }
+.mode-nav a {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 50px; padding: 9px 0 7px;
+  border-bottom: 3px solid transparent; color: var(--muted); font-size: 14px; font-weight: 700; text-decoration: none;
+}
+.mode-nav a[aria-current="page"], .mode-nav a:hover { color: var(--blue); }
+.mode-nav a[aria-current="page"] { border-color: var(--blue); }
+
+.study { padding-block: 30px 58px; }
+.study-intro { margin-bottom: 22px; }
+.study-intro h2 { color: var(--navy); font-size: clamp(24px, 3vw, 38px); letter-spacing: -.04em; }
+.study-intro p { margin-top: 5px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.study-workspace { display: grid; grid-template-columns: minmax(210px, 290px) minmax(0, 1fr); align-items: start; gap: 24px; }
+.study-controls { display: grid; grid-template-columns: minmax(0, 1fr); padding: 16px; background: white; border: 1px solid var(--rule); border-radius: 10px; }
+.study-controls select { width: 100%; min-width: 0; min-height: 44px; }
+.study-controls .field-label { margin-bottom: 5px; }
+.study-count { margin: 11px 0; color: var(--muted); font-size: 13px; }
+.study-controls > button { justify-self: start; margin-bottom: 20px; }
+.study-toolbar, .study-pagination { display: flex; align-items: center; justify-content: space-between; gap: 9px; }
+.study-toolbar { min-height: 48px; padding-bottom: 8px; }
+#study-position { color: var(--muted); font-size: 14px; font-weight: 700; }
+.study-toolbar .audio-button, .study-example .audio-button { width: 44px; height: 44px; }
+.study-card {
+  display: grid; justify-items: center; align-content: center; gap: 20px; width: 100%; min-height: 230px;
+  padding: 28px 18px; border: 1px solid #bfd2ec; border-radius: 12px; background: #edf5ff; color: var(--navy); text-align: center;
+}
+.study-card:hover { border-color: #82a8da; }
+.study-card[aria-expanded="true"] { border-radius: 12px 12px 0 0; min-height: 140px; }
+.study-term { font: 400 clamp(27px, 4vw, 49px)/1.16 Lora, Georgia, serif; overflow-wrap: anywhere; }
+.study-flip-label { display: inline-flex; align-items: center; gap: 6px; color: var(--blue); font-size: 13px; font-weight: 700; }
+.study-flip-label .icon { width: 17px; height: 17px; }
+.study-answer, .study-complete { padding: 18px; border: 1px solid var(--rule); background: white; }
+.study-answer { border-top: 0; border-radius: 0 0 12px 12px; }
+.study-meaning { margin-bottom: 10px; color: var(--navy); font-size: 21px; font-weight: 700; line-height: 1.4; }
+.study-ipa { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; }
+.study-example { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 13px; padding-top: 12px; border-top: 1px solid var(--rule); }
+.study-rating, .study-pagination { margin-top: 14px; }
+.study-rating { display: flex; flex-wrap: wrap; gap: 8px; }
+.study-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 44px;
+  padding: 6px 11px; border: 1px solid var(--rule); border-radius: 7px; background: white; color: var(--blue);
+  font-size: 13px; font-weight: 700;
+}
+.study-button:hover:not(:disabled), .study-button[aria-pressed="true"] { background: var(--sky); }
+.study-known { border-color: var(--blue); }
+.study-button:disabled { opacity: .5; cursor: default; }
+.study-prev .icon { transform: rotate(180deg); }
+.study-complete { border-radius: 12px; }
+.study-complete p { margin-bottom: 12px; }
+
+@media (max-width: 660px) {
+  .study-workspace { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .study { padding-top: 20px; }
+  .study-intro { margin-bottom: 14px; }
+  .study-controls { padding: 12px; }
+  .study-controls > button { margin-bottom: 12px; }
+  .study-card { min-height: 178px; }
+  .study-card[aria-expanded="true"] { min-height: 115px; }
+  .study-answer { padding: 13px; }
+}

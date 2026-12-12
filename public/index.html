@@ -16,6 +16,8 @@
     <symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4 4"/></symbol>
     <symbol id="speaker-icon" viewBox="0 0 24 24"><path d="M4 10h4l4-4v12l-4-4H4zM15 9a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10"/></symbol>
     <symbol id="pause-icon" viewBox="0 0 24 24"><path d="M9 6v12m6-12v12"/></symbol>
+    <symbol id="flip-icon" viewBox="0 0 24 24"><path d="M4.5 10a7.7 7.7 0 0 1 12.7-4l2.3 2.5m0-4v4h-4M19.5 14a7.7 7.7 0 0 1-12.7 4l-2.3-2.5m0 4v-4h4"/></symbol>
+    <symbol id="study-icon" viewBox="0 0 24 24"><rect x="5" y="7" width="15" height="12" rx="2"/><path d="M16 3H5a2 2 0 0 0-2 2v10m6-3h7m-7 3h4"/></symbol>
     <symbol id="book-icon" viewBox="0 0 24 24"><path d="M12 6c-2-2-5-2-8-2v15c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zm0 0v15"/></symbol>
     <symbol id="bookmark-icon" viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z"/></symbol>
     <symbol id="arrow-icon" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
@@ -38,6 +40,12 @@
         </form>
       </div>
     </header>
+    <nav class="mode-nav" aria-label="Chế độ học">
+      <div class="container">
+        <a href="#glossary" id="glossary-link" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#search-icon"/></svg>Tra cứu</a>
+        <a href="#flashcards" id="study-link"><svg class="icon" aria-hidden="true"><use href="#study-icon"/></svg>Thẻ ghi nhớ Toán 12</a>
+      </div>
+    </nav>
     <section class="container workspace" id="glossary" aria-labelledby="glossary-title">
       <aside class="filter-panel" aria-label="Bộ lọc và giọng đọc">
         <details class="filter-disclosure" open>
@@ -90,6 +98,64 @@
       <div class="more" id="more-wrap" hidden><button type="button" id="more">Xem thêm <svg class="icon" aria-hidden="true"><use href="#arrow-icon"/></svg></button></div>
       <noscript>Bật JavaScript để tra cứu và phát âm thanh.</noscript>
       </div>
+    </section>
+    <section class="container study" id="flashcards" aria-labelledby="study-title" hidden>
+      <div class="study-intro">
+        <h2 id="study-title" tabindex="-1">Thẻ ghi nhớ Toán 12</h2>
+        <p>Đọc thuật ngữ, tự nhớ nghĩa rồi lật thẻ để kiểm tra.</p>
+      </div>
+      <div class="study-workspace">
+        <aside class="study-controls" aria-label="Cài đặt bộ thẻ">
+          <label for="study-chapter"><span class="field-label">Chương trong cẩm nang</span></label>
+          <select id="study-chapter"></select>
+          <p class="study-count" id="study-progress" role="status"></p>
+          <button id="study-review" class="study-button" type="button" aria-pressed="false">Chỉ ôn thẻ chưa nhớ</button>
+          <label for="study-voice"><span class="field-label">Giọng đọc</span></label>
+          <select id="study-voice">
+            <option value="us">Anh–Mỹ (US)</option>
+            <option value="uk">Anh–Anh (UK)</option>
+          </select>
+        </aside>
+        <div class="study-content">
+          <div id="study-deck">
+            <div class="study-toolbar">
+              <p id="study-position" aria-live="polite"></p>
+              <div id="study-term-audio"></div>
+            </div>
+            <button class="study-card" id="study-flip" type="button" aria-labelledby="study-term study-flip-label" aria-controls="study-answer" aria-expanded="false">
+              <span class="study-term" id="study-term" lang="en"></span>
+              <span class="study-flip-label"><svg class="icon" aria-hidden="true"><use href="#flip-icon"/></svg><span id="study-flip-label">Lật thẻ</span></span>
+            </button>
+            <div class="study-answer" id="study-answer" hidden>
+              <p class="study-meaning" id="study-meaning" lang="vi"></p>
+              <dl class="phonetics study-ipa">
+                <div><dt aria-label="Phiên âm Anh–Mỹ">US</dt><dd class="ipa" id="study-us"></dd></div>
+                <div><dt aria-label="Phiên âm Anh–Anh">UK</dt><dd class="ipa" id="study-uk"></dd></div>
+              </dl>
+              <div class="study-example">
+                <div>
+                  <p class="example-text" id="study-example" lang="en"></p>
+                  <p class="example-translation" id="study-example-vi" lang="vi"></p>
+                </div>
+                <div id="study-example-audio"></div>
+              </div>
+              <div class="study-rating" role="group" aria-label="Tự đánh giá">
+                <button class="study-button" id="study-again" type="button" aria-pressed="false">Cần ôn</button>
+                <button class="study-button study-known" id="study-known" type="button" aria-pressed="false">Đã nhớ</button>
+              </div>
+            </div>
+            <div class="study-pagination" role="group" aria-label="Chuyển thẻ">
+              <button class="study-button study-prev" id="study-prev" type="button"><svg class="icon" aria-hidden="true"><use href="#arrow-icon"/></svg> Thẻ trước</button>
+              <button class="study-button" id="study-next" type="button">Thẻ sau <svg class="icon" aria-hidden="true"><use href="#arrow-icon"/></svg></button>
+            </div>
+          </div>
+          <div id="study-empty" class="study-complete" hidden>
+            <p>Em đã đánh dấu nhớ tất cả thẻ trong chương này.</p>
+            <button id="study-show-all" class="study-button" type="button">Xem lại tất cả thẻ</button>
+          </div>
+        </div>
+      </div>
+      <noscript>Bật JavaScript để học với thẻ ghi nhớ.</noscript>
     </section>
   </main>
   <p id="audio-status" class="audio-status" role="status" hidden></p>
