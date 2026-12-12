@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#122638">
+  <meta name="theme-color" content="#f8f5ed">
   <meta name="description" content="Tra cứu thuật ngữ Toán song ngữ lớp 10–12, đối chiếu IPA Anh–Mỹ và Anh–Anh, nghe cách đọc thuật ngữ và câu ví dụ.">
   <title>MathLex · Từ điển Toán Anh–Việt</title>
   <link rel="icon" href="assets/favicon.png" type="image/png">
@@ -24,12 +24,11 @@
   <main>
     <section class="container hero" aria-labelledby="main-title">
       <div class="hero-content">
-        <p class="hero-label"><svg class="icon" aria-hidden="true"><use href="#book-icon"/></svg> TỪ ĐIỂN SONG NGỮ TOÁN THPT</p>
-        <h1 id="main-title">Thuật ngữ Toán<br><em>Anh–Việt</em></h1>
-        <p class="hero-intro">Tra cứu thuật ngữ lớp 10–12, đối chiếu phiên âm Anh–Mỹ và Anh–Anh, nghe cách đọc từng từ và câu ví dụ.</p>
-        <div class="hero-meta"><span><strong id="total-count">644</strong> mục thuật ngữ</span><span><strong id="lesson-count">79</strong> bài học</span></div>
+        <p class="hero-label"><svg class="icon" aria-hidden="true"><use href="#book-icon"/></svg> TỪ ĐIỂN TOÁN THPT</p>
+        <h1 id="main-title">Thuật ngữ Toán <em>Anh–Việt</em></h1>
+        <p class="hero-meta">Lớp 10–12 <span aria-hidden="true">·</span> <strong id="total-count">644</strong> thuật ngữ <span aria-hidden="true">·</span> <strong id="lesson-count">79</strong> bài học</p>
       </div>
-      <img class="hero-art" src="assets/hero.webp" alt="" width="900" height="600" fetchpriority="high">
+      <img class="hero-art" src="assets/textbook.webp" alt="" width="960" height="640" fetchpriority="high">
     </section>
     <section class="container glossary" id="glossary" aria-labelledby="glossary-title">
       <div class="search-panel">
@@ -37,7 +36,7 @@
           <label class="search-box">
             <span class="sr-only">Tìm theo thuật ngữ tiếng Anh, nghĩa tiếng Việt hoặc tên bài</span>
             <svg class="icon search-icon" aria-hidden="true"><use href="#search-icon"/></svg>
-            <input type="search" id="query" placeholder="Tìm từ, ví dụ: median, trung vị, đạo hàm…" autocomplete="off">
+            <input type="search" id="query" placeholder="Tìm thuật ngữ tiếng Anh hoặc tiếng Việt…" autocomplete="off">
             <kbd aria-hidden="true">/</kbd>
           </label>
         </form>
@@ -68,6 +67,7 @@
           </label>
         </div>
       </div>
+      <div class="index-head" aria-hidden="true"><span>Thuật ngữ</span><span>Phiên âm IPA</span><span>Câu ví dụ</span></div>
       <div id="cards" class="cards"></div>
       <div id="empty" class="empty" hidden>
         <svg class="icon" aria-hidden="true"><use href="#search-icon"/></svg>
