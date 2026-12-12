@@ -66,6 +66,9 @@
   function card(entry) {
     const isSaved = saved.has(entry.id);
     const context = `Bài ${entry.lesson} · ${entry.lessonTitle}`;
+    const exampleTranslation = entry.exampleVi
+      ? `<p class="example-translation" lang="vi">${escape(entry.exampleVi)}</p>`
+      : '';
     return `<article class="card" data-entry="${entry.id}" aria-labelledby="term-${entry.id}">
       <div class="card-meta">
         <div class="card-context"><span class="grade">Lớp ${entry.grade}</span><span class="lesson-name" title="${escape(context)}">${escape(context)}</span></div>
@@ -77,7 +80,14 @@
         <div><dt aria-label="Phiên âm Anh–Mỹ">US</dt><dd class="ipa">${escape(entry.us)}</dd></div>
         <div><dt aria-label="Phiên âm Anh–Anh">UK</dt><dd class="ipa">${escape(entry.uk)}</dd></div>
       </dl>
-      <div class="example"><div><p class="example-label">Ví dụ</p><p class="example-text" lang="en">${escape(entry.example)}</p></div>${audioButton(entry,'example')}</div>
+      <div class="example">
+        <div>
+          <p class="example-label">Ví dụ</p>
+          <p class="example-text" lang="en">${escape(entry.example)}</p>
+          ${exampleTranslation}
+        </div>
+        ${audioButton(entry,'example')}
+      </div>
     </article>`;
   }
 

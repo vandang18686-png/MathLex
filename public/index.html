@@ -39,22 +39,31 @@
       </div>
     </header>
     <section class="container workspace" id="glossary" aria-labelledby="glossary-title">
-      <aside class="filters" aria-label="Bộ lọc và giọng đọc">
-        <div class="filter-section">
-          <p class="field-label" id="grade-label">Khối lớp</p>
-          <div class="grade-tabs" role="group" aria-labelledby="grade-label">
-            <button type="button" data-grade="" aria-pressed="true">Tất cả</button>
-            <button type="button" data-grade="10" aria-pressed="false">Lớp 10</button>
-            <button type="button" data-grade="11" aria-pressed="false">Lớp 11</button>
-            <button type="button" data-grade="12" aria-pressed="false">Lớp 12</button>
+      <aside class="filter-panel" aria-label="Bộ lọc và giọng đọc">
+        <details class="filter-disclosure" open>
+          <summary>
+            <svg class="icon" aria-hidden="true"><use href="#arrow-icon"/></svg>
+            <span class="when-open">Thu gọn bộ lọc</span>
+            <span class="when-closed">Mở bộ lọc</span>
+          </summary>
+          <div class="filters">
+            <div class="filter-section">
+              <p class="field-label" id="grade-label">Khối lớp</p>
+              <div class="grade-tabs" role="group" aria-labelledby="grade-label">
+                <button type="button" data-grade="" aria-pressed="true">Tất cả</button>
+                <button type="button" data-grade="10" aria-pressed="false">Lớp 10</button>
+                <button type="button" data-grade="11" aria-pressed="false">Lớp 11</button>
+                <button type="button" data-grade="12" aria-pressed="false">Lớp 12</button>
+              </div>
+            </div>
+            <label class="filter-section"><span class="field-label">Bài học</span>
+              <select id="lesson"><option value="">Tất cả bài học</option></select>
+            </label>
+            <label class="filter-section accent"><span class="field-label"><svg class="icon" aria-hidden="true"><use href="#speaker-icon"/></svg> Giọng đọc</span>
+              <select id="voice"><option value="us">Anh–Mỹ (US)</option><option value="uk">Anh–Anh (UK)</option></select>
+            </label>
           </div>
-        </div>
-        <label class="filter-section"><span class="field-label">Bài học</span>
-          <select id="lesson"><option value="">Tất cả bài học</option></select>
-        </label>
-        <label class="filter-section accent"><span class="field-label"><svg class="icon" aria-hidden="true"><use href="#speaker-icon"/></svg> Giọng đọc</span>
-          <select id="voice"><option value="us">Anh–Mỹ (US)</option><option value="uk">Anh–Anh (UK)</option></select>
-        </label>
+        </details>
       </aside>
       <div class="results">
         <div class="result-heading">
