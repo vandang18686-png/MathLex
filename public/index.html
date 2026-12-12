@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f5ed">
+  <meta name="theme-color" content="#1c365f">
   <meta name="description" content="Tra cứu thuật ngữ Toán song ngữ lớp 10–12, đối chiếu IPA Anh–Mỹ và Anh–Anh, nghe cách đọc thuật ngữ và câu ví dụ.">
   <title>MathLex · Từ điển Toán Anh–Việt</title>
   <link rel="icon" href="assets/favicon.png" type="image/png">
@@ -22,51 +22,50 @@
   </svg>
   <a class="skip-link" href="#glossary">Đến bảng thuật ngữ</a>
   <main>
-    <section class="container hero" aria-labelledby="main-title">
-      <div class="hero-content">
-        <p class="hero-label"><svg class="icon" aria-hidden="true"><use href="#book-icon"/></svg> TỪ ĐIỂN TOÁN THPT</p>
-        <h1 id="main-title">Thuật ngữ Toán <em>Anh–Việt</em></h1>
-        <p class="hero-meta">Lớp 10–12 <span aria-hidden="true">·</span> <strong id="total-count">644</strong> thuật ngữ <span aria-hidden="true">·</span> <strong id="lesson-count">79</strong> bài học</p>
-      </div>
-      <img class="hero-art" src="assets/textbook.webp" alt="" width="960" height="640" fetchpriority="high">
-    </section>
-    <section class="container glossary" id="glossary" aria-labelledby="glossary-title">
-      <div class="search-panel">
+    <header class="masthead">
+      <div class="container mast-inner">
+        <div>
+          <h1>Thuật ngữ Toán<br><span>Anh–Việt</span></h1>
+          <p>Lớp 10–12 · <strong id="total-count">644</strong> thuật ngữ, <strong id="lesson-count">79</strong> bài học</p>
+        </div>
         <form id="search-form" role="search">
-          <label class="search-box">
-            <span class="sr-only">Tìm theo thuật ngữ tiếng Anh, nghĩa tiếng Việt hoặc tên bài</span>
-            <svg class="icon search-icon" aria-hidden="true"><use href="#search-icon"/></svg>
-            <input type="search" id="query" placeholder="Tìm thuật ngữ tiếng Anh hoặc tiếng Việt…" autocomplete="off">
+          <label class="search-label" for="query">Tra cứu thuật ngữ</label>
+          <div class="search-box">
+            <svg class="icon" aria-hidden="true"><use href="#search-icon"/></svg>
+            <input id="query" type="search" placeholder="Nhập từ tiếng Anh hoặc tiếng Việt" autocomplete="off">
             <kbd aria-hidden="true">/</kbd>
-          </label>
+          </div>
         </form>
-        <div class="filters">
-          <div class="grade-tabs" role="group" aria-label="Chọn khối lớp">
+      </div>
+    </header>
+    <section class="container workspace" id="glossary" aria-labelledby="glossary-title">
+      <aside class="filters" aria-label="Bộ lọc và giọng đọc">
+        <div class="filter-section">
+          <p class="field-label" id="grade-label">Khối lớp</p>
+          <div class="grade-tabs" role="group" aria-labelledby="grade-label">
             <button type="button" data-grade="" aria-pressed="true">Tất cả</button>
             <button type="button" data-grade="10" aria-pressed="false">Lớp 10</button>
             <button type="button" data-grade="11" aria-pressed="false">Lớp 11</button>
             <button type="button" data-grade="12" aria-pressed="false">Lớp 12</button>
           </div>
-          <label class="lesson-filter">
-            <span class="sr-only">Lọc theo bài học</span>
-            <select id="lesson"><option value="">Tất cả bài học</option></select>
+        </div>
+        <label class="filter-section"><span class="field-label">Bài học</span>
+          <select id="lesson"><option value="">Tất cả bài học</option></select>
+        </label>
+        <label class="filter-section accent"><span class="field-label"><svg class="icon" aria-hidden="true"><use href="#speaker-icon"/></svg> Giọng đọc</span>
+          <select id="voice"><option value="us">Anh–Mỹ (US)</option><option value="uk">Anh–Anh (UK)</option></select>
+        </label>
+      </aside>
+      <div class="results">
+        <div class="result-heading">
+          <div>
+            <h2 id="glossary-title" tabindex="-1">Bảng thuật ngữ</h2>
+            <p id="result-count" aria-live="polite"></p>
+          </div>
+          <label class="order-control"><span class="sr-only">Sắp xếp</span>
+            <select id="order"><option value="lesson">Theo bài học</option><option value="az">Tiếng Anh A–Z</option></select>
           </label>
         </div>
-      </div>
-      <div class="result-heading">
-        <div>
-          <h2 id="glossary-title" tabindex="-1">Bảng thuật ngữ</h2>
-          <p id="result-count" aria-live="polite"></p>
-        </div>
-        <div class="result-controls">
-          <label class="order-control voice-control"><span>Giọng đọc</span>
-            <select id="voice"><option value="us">Anh–Mỹ (US)</option><option value="uk">Anh–Anh (UK)</option></select>
-          </label>
-          <label class="order-control"><span>Sắp xếp</span>
-          <select id="order"><option value="lesson">Theo bài học</option><option value="az">Tiếng Anh A–Z</option></select>
-          </label>
-        </div>
-      </div>
       <div class="index-head" aria-hidden="true"><span>Thuật ngữ</span><span>Phiên âm IPA</span><span>Câu ví dụ</span></div>
       <div id="cards" class="cards"></div>
       <div id="empty" class="empty" hidden>
@@ -77,6 +76,7 @@
       </div>
       <div class="more" id="more-wrap" hidden><button type="button" id="more">Xem thêm <svg class="icon" aria-hidden="true"><use href="#arrow-icon"/></svg></button></div>
       <noscript>Bật JavaScript để tra cứu và phát âm thanh.</noscript>
+      </div>
     </section>
   </main>
   <p id="audio-status" class="audio-status" role="status" hidden></p>
