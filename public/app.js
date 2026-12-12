@@ -184,19 +184,49 @@
   });
 
   function setupStudy() {
-    const chapters = [
-      ['I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số', 1, 5],
-      ['II. Vectơ và hệ tọa độ trong không gian', 6, 8],
-      ['III. Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm', 9, 10],
-      ['IV. Nguyên hàm và tích phân', 11, 13],
-      ['V. Phương pháp tọa độ trong không gian', 14, 17],
-      ['VI. Xác suất có điều kiện', 18, 19],
-    ].map(([name, first, last]) => ({
-      name,
-      entries: entries.filter(({ grade, lesson }) => grade === 12 && lesson >= first && lesson <= last),
+    const chapterRanges = {
+      10: [
+        [2, 'Mệnh đề và tập hợp'],
+        [4, 'Bất phương trình và hệ bất phương trình bậc nhất hai ẩn'],
+        [6, 'Hệ thức lượng trong tam giác'],
+        [11, 'Vectơ'],
+        [14, 'Các số đặc trưng của mẫu số liệu không ghép nhóm'],
+        [18, 'Hàm số, đồ thị và ứng dụng'],
+        [22, 'Phương pháp tọa độ trong mặt phẳng'],
+        [25, 'Đại số tổ hợp'],
+        [27, 'Tính xác suất theo định nghĩa cổ điển'],
+      ],
+      11: [
+        [4, 'Hàm số lượng giác và phương trình lượng giác'],
+        [7, 'Dãy số. Cấp số cộng và cấp số nhân'],
+        [9, 'Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm'],
+        [14, 'Quan hệ song song trong không gian'],
+        [17, 'Giới hạn. Hàm số liên tục'],
+        [21, 'Hàm số mũ và hàm số lôgarit'],
+        [27, 'Quan hệ vuông góc trong không gian'],
+        [30, 'Các quy tắc tính xác suất'],
+        [33, 'Đạo hàm'],
+      ],
+      12: [
+        [5, 'Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số'],
+        [8, 'Vectơ và hệ tọa độ trong không gian'],
+        [10, 'Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm'],
+        [13, 'Nguyên hàm và tích phân'],
+        [17, 'Phương pháp tọa độ trong không gian'],
+        [19, 'Xác suất có điều kiện'],
+      ],
+    };
+    const chapterNumbers = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
+    const chapters = Object.entries(chapterRanges).flatMap(([grade, ranges]) =>
+      ranges.map(([, name], i) => ({ grade, key: `${grade}-${i}`, label: `Chương ${chapterNumbers[i]} · ${name}` })));
+    const chapterByLesson = new Map(lessons.map((entry) => {
+      const index = chapterRanges[entry.grade]?.findIndex(([last]) => entry.lesson <= last);
+      return [lessonKey(entry), `${entry.grade}-${index}`];
     }));
+    const studyGrades = [...document.querySelectorAll('[data-study-grade]')];
     const ratings = new Map();
     const chapterSelect = byId('study-chapter');
+    const studyLesson = byId('study-lesson');
     const studyView = byId('flashcards');
     const glossaryView = byId('glossary');
     const flip = byId('study-flip');
@@ -210,16 +240,40 @@
     let position = 0;
     let reviewOnly = false;
     let current;
-    let deck = [];
+    let studyGrade = '';
 
     try {
       const stored = JSON.parse(localStorage.getItem('mathlex-flashcard-ratings') || '{}');
       for (const [id, rating] of Object.entries(stored)) {
-        if (lookup.get(id)?.grade === 12 && (rating === 'known' || rating === 'again')) ratings.set(id, rating);
+        if (lookup.has(id) && (rating === 'known' || rating === 'again')) ratings.set(id, rating);
       }
     } catch { /* Progress can still be kept for the current session. */ }
 
-    chapterSelect.replaceChildren(...chapters.map((chapter, i) => new Option(chapter.name, String(i))));
+    function matchesStudyGrade(grade) {
+      return !studyGrade || String(grade) === studyGrade;
+    }
+
+    function matchesStudyChapter(entry) {
+      return !chapterSelect.value || chapterByLesson.get(lessonKey(entry)) === chapterSelect.value;
+    }
+
+    function populateStudyChapters() {
+      chapterSelect.replaceChildren(new Option('Tất cả chương', ''));
+      for (const chapter of chapters) {
+        if (!matchesStudyGrade(chapter.grade)) continue;
+        const prefix = studyGrade ? '' : `Lớp ${chapter.grade} · `;
+        chapterSelect.add(new Option(prefix + chapter.label, chapter.key));
+      }
+    }
+
+    function populateStudyLessons() {
+      studyLesson.replaceChildren(new Option('Tất cả bài học', ''));
+      for (const entry of lessons) {
+        if (!matchesStudyGrade(entry.grade) || !matchesStudyChapter(entry)) continue;
+        const prefix = studyGrade || chapterSelect.value ? '' : `Lớp ${entry.grade} · `;
+        studyLesson.add(new Option(`${prefix}Bài ${entry.lesson} · ${entry.lessonTitle}`, lessonKey(entry)));
+      }
+    }
 
     function setRevealed(revealed) {
       answer.hidden = !revealed;
@@ -233,18 +287,23 @@
     }
 
     function renderStudy() {
-      const chapter = chapters[chapterSelect.selectedIndex];
-      const knownCount = chapter.entries.filter(({ id }) => ratings.get(id) === 'known').length;
-      deck = reviewOnly ? chapter.entries.filter(({ id }) => ratings.get(id) !== 'known') : chapter.entries;
+      const scope = entries.filter((entry) =>
+        matchesStudyGrade(entry.grade) && matchesStudyChapter(entry) &&
+        (!studyLesson.value || studyLesson.value === lessonKey(entry)));
+      const knownCount = scope.filter(({ id }) => ratings.get(id) === 'known').length;
+      const deck = reviewOnly ? scope.filter(({ id }) => ratings.get(id) !== 'known') : scope;
       position = Math.max(0, Math.min(position, deck.length - 1));
       current = deck[position];
-      byId('study-progress').textContent = `Đã nhớ ${knownCount} / ${chapter.entries.length} thuật ngữ`;
+      byId('study-progress').textContent = `Đã nhớ ${knownCount} / ${scope.length} thuật ngữ`;
       review.setAttribute('aria-pressed', String(reviewOnly));
       byId('study-deck').hidden = !current;
       byId('study-empty').hidden = !!current;
       if (!current) return;
 
       byId('study-position').textContent = `Thẻ ${position + 1} / ${deck.length}`;
+      const source = `Lớp ${current.grade} · Bài ${current.lesson} · ${current.lessonTitle}`;
+      byId('study-source').textContent = source;
+      byId('study-source').title = source;
       byId('study-term').textContent = current.term;
       byId('study-meaning').textContent = current.vi;
       byId('study-us').textContent = current.us;
@@ -294,7 +353,20 @@
       if (studying) renderStudy();
     }
 
-    chapterSelect.addEventListener('change', () => moveTo(0));
+    for (const button of studyGrades) {
+      button.addEventListener('click', () => {
+        studyGrade = button.dataset.studyGrade;
+        for (const grade of studyGrades) grade.setAttribute('aria-pressed', String(grade === button));
+        populateStudyChapters();
+        populateStudyLessons();
+        moveTo(0);
+      });
+    }
+    chapterSelect.addEventListener('change', () => {
+      populateStudyLessons();
+      moveTo(0);
+    });
+    studyLesson.addEventListener('change', () => moveTo(0));
     review.addEventListener('click', () => changeReview(!reviewOnly));
     showAll.addEventListener('click', () => {
       changeReview(false);
@@ -316,6 +388,8 @@
       if (audio) play(lookup.get(audio.dataset.id), audio.dataset.audio);
     });
     window.addEventListener('hashchange', switchMode);
+    populateStudyChapters();
+    populateStudyLessons();
     switchMode();
   }
 
