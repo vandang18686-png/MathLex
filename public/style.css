@@ -47,9 +47,9 @@ h1 span { color: #fff; }
 .search-box:focus-within { outline: 3px solid #8bb4ed; outline-offset: 3px; }
 kbd { padding: 2px 9px; border: 1px solid var(--rule); border-radius: 4px; font-size: 15px; color: var(--muted); }
 .workspace { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 35px; align-items: start; padding-block: 30px 55px; }
-.filter-panel { position: relative; align-self: stretch; padding: 8px 28px 0 0; border-right: 1px solid var(--rule); }
+.filter-panel { position: relative; align-self: stretch; min-height: 44px; padding: 0 16px 0 0; border-right: 1px solid var(--rule); }
 .filter-disclosure summary {
-  position: absolute; z-index: 1; top: 0; right: 0; transform: translateX(50%);
+  position: absolute; z-index: 1; top: 0; right: 8px;
   display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--rule); border-radius: 9px;
   background: white; color: var(--blue); cursor: pointer; list-style: none;
 }
@@ -69,10 +69,11 @@ kbd { padding: 2px 9px; border: 1px solid var(--rule); border-radius: 4px; font-
 :is(.workspace, .study-workspace):has(.filter-disclosure:not([open])) .filter-panel { padding: 0; }
 
 @media (min-width: 801px) {
-  :is(.workspace, .study-workspace):has(.filter-disclosure:not([open])) { grid-template-columns: 26px minmax(0, 1fr); }
+  :is(.workspace, .study-workspace):has(.filter-disclosure:not([open])) { grid-template-columns: 54px minmax(0, 1fr); }
 }
 .filters { display: grid; gap: 18px; }
 .field-label { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; font-size: 13px; font-weight: 700; }
+.filters .filter-section:first-child > .field-label { min-height: 44px; padding-inline-end: 46px; }
 .field-label .icon { width: 16px; height: 16px; color: var(--blue); }
 .grade-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
 .grade-tabs button, select { border: 1px solid var(--rule); border-radius: 6px; background: #fff; min-height: 40px; padding: 5px 9px; font-size: 13px; }
@@ -125,8 +126,9 @@ kbd { padding: 2px 9px; border: 1px solid var(--rule); border-radius: 4px; font-
 }
 @media (max-width: 800px) {
   .workspace { grid-template-columns: 1fr; gap: 20px; }
-  .filter-panel { padding: 0 0 22px; margin-bottom: 22px; border: 0; border-bottom: 1px solid var(--rule); }
-  .filter-disclosure summary { top: auto; right: auto; bottom: 0; left: 0; transform: translateY(50%); }
+  .filter-panel { min-height: 50px; padding: 0 0 12px; border: 0; border-bottom: 1px solid var(--rule); }
+  .filter-disclosure summary { right: 0; }
+  .filter-tooltip { top: calc(100% + 6px); right: 0; left: auto; transform: none; }
   .filters { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
   .filters .filter-section:first-child { grid-column: 1 / -1; }
   .grade-tabs { grid-template-columns: repeat(4, 1fr); }
