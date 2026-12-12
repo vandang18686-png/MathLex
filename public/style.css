@@ -197,3 +197,10 @@ select { background: var(--white); border: 1px solid var(--line); border-radius:
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Illustrations sit with the example in both layouts. */
+.concept-figure { grid-column: 1 / -1; margin: 2px 0 0; max-width: 400px; min-width: 0; }
+.concept-figure img {
+  display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 5px; background: #fcf8f0;
+}
+.concept-figure figcaption { padding-top: 6px; color: var(--muted); font-size: .78rem; line-height: 1.55; }

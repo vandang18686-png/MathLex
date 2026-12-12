@@ -1,5 +1,6 @@
 (() => {
   const entries = window.MATH_TERMS;
+  const illustrations = window.MATH_FIGURES;
   const byId = (id) => document.getElementById(id);
   const cards = byId('cards');
   const lessonFilter = byId('lesson');
@@ -63,6 +64,15 @@
     return `<button type="button" class="audio-button" data-audio="${field}" data-id="${entry.id}" aria-label="${escape(label)}" aria-pressed="${isPlaying}" title="${audioTitle(field)}">${icon(isPlaying ? 'pause' : 'speaker')}</button>`;
   }
 
+  function conceptFigure(id) {
+    const figure = illustrations?.figures[illustrations.entries[id]];
+    if (!figure) return '';
+    return `<figure class="concept-figure">
+      <img src="${escape(figure.src)}" alt="${escape(figure.alt)}" width="517" height="282" loading="lazy" decoding="async">
+      <figcaption>${escape(figure.caption)}</figcaption>
+    </figure>`;
+  }
+
   function card(entry) {
     const isSaved = saved.has(entry.id);
     const context = `Bài ${entry.lesson} · ${entry.lessonTitle}`;
@@ -77,7 +87,7 @@
         <div><dt aria-label="Phiên âm Anh–Mỹ">US</dt><dd class="ipa">${escape(entry.us)}</dd></div>
         <div><dt aria-label="Phiên âm Anh–Anh">UK</dt><dd class="ipa">${escape(entry.uk)}</dd></div>
       </dl>
-      <div class="example"><div><p class="example-label">Ví dụ</p><p class="example-text" lang="en">${escape(entry.example)}</p></div>${audioButton(entry,'example')}</div>
+      <div class="example"><div><p class="example-label">Ví dụ</p><p class="example-text" lang="en">${escape(entry.example)}</p></div>${audioButton(entry,'example')}${conceptFigure(entry.id)}</div>
     </article>`;
   }
 
