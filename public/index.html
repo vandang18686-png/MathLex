@@ -19,22 +19,8 @@
     <symbol id="book-icon" viewBox="0 0 24 24"><path d="M12 6c-2-2-5-2-8-2v15c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zm0 0v15"/></symbol>
     <symbol id="bookmark-icon" viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z"/></symbol>
     <symbol id="arrow-icon" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
-    <symbol id="close-icon" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
-    <symbol id="help-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.8 2.8 0 0 1 5.4.8c0 2-2.7 2.2-2.7 4.2m0 2.7h.01"/></symbol>
   </svg>
   <a class="skip-link" href="#glossary">Đến bảng thuật ngữ</a>
-  <header class="masthead">
-    <div class="container masthead-inner">
-      <a class="brand" href="./" aria-label="MathLex, trang chính">
-        <span class="brand-mark" aria-hidden="true">∑</span>
-        <span>MathLex</span>
-      </a>
-      <nav aria-label="Menu chính">
-        <button id="help" class="nav-button" type="button"><svg class="icon" aria-hidden="true"><use href="#help-icon"/></svg><span>Hướng dẫn</span></button>
-        <button id="saved" class="nav-button saved-button" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#bookmark-icon"/></svg><span>Đã lưu</span><span id="saved-count" class="saved-count" hidden></span></button>
-      </nav>
-    </div>
-  </header>
   <main>
     <section class="container hero" aria-labelledby="main-title">
       <div class="hero-content">
@@ -94,17 +80,8 @@
     </section>
   </main>
   <footer class="container footer">
-    <span class="footer-brand">MathLex</span>
-    <span>Toán THPT · IPA Anh–Mỹ và Anh–Anh · Bản đọc Anh–Mỹ và Anh–Anh</span>
     <p class="footer-credit">Trang web được phát triển bởi thầy giáo Nguyễn Văn Đăng - Trường THPT Trần Hưng Đạo - Tỉnh Quảng Trị</p>
   </footer>
-  <dialog id="guide" aria-labelledby="guide-title">
-    <form method="dialog"><button class="icon-button close-dialog" aria-label="Đóng hướng dẫn"><svg class="icon" aria-hidden="true"><use href="#close-icon"/></svg></button></form>
-    <h2 id="guide-title">Cách tra cứu và nghe</h2>
-    <p>Tìm bằng tiếng Anh hoặc tiếng Việt. Thầy cô và học sinh có thể lọc theo lớp, chọn bài học và lưu từ bằng biểu tượng đánh dấu.</p>
-    <p>Nút loa ở đầu thẻ phát thuật ngữ. Nút loa dưới phần <strong>Ví dụ</strong> phát cả câu tiếng Anh. Chọn <strong>Giọng đọc</strong> để nghe bản Anh–Mỹ hoặc Anh–Anh cho cả thuật ngữ và câu ví dụ.</p>
-    <p><strong>US</strong> là phiên âm Anh–Mỹ và <strong>UK</strong> là phiên âm Anh–Anh. Dấu <span class="ipa">ˈ</span> đứng trước âm tiết mang trọng âm chính.</p>
-  </dialog>
   <p id="audio-status" class="audio-status" role="status" hidden></p>
   <audio id="player" preload="none"></audio>
 </body>

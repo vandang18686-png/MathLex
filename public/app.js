@@ -4,7 +4,6 @@
   const cards = byId('cards');
   const lessonFilter = byId('lesson');
   const search = byId('query');
-  const savedButton = byId('saved');
   const gradeButtons = [...document.querySelectorAll('[data-grade]')];
   const player = byId('player');
   const audioStatus = byId('audio-status');
@@ -15,7 +14,7 @@
   const lessonKey = (entry) => `${entry.grade}-${entry.lesson}`;
   const lessons = [...new Map(entries.map((entry) => [lessonKey(entry), entry])).values()];
   const lookup = new Map(entries.map((entry) => [entry.id, entry]));
-  const state = { grade: '', lesson: '', savedOnly: false, limit: limitStep };
+  const state = { grade: '', lesson: '', limit: limitStep };
   try {
     voice.value = localStorage.getItem('mathlex-voice') === 'uk' ? 'uk' : 'us';
   } catch {
@@ -92,34 +91,23 @@
     lessonFilter.value = state.lesson;
   }
 
-  function updateSavedCount() {
-    const count = byId('saved-count');
-    count.textContent = String(saved.size);
-    count.hidden = saved.size === 0;
-  }
-
   function render() {
     const query = normal(search.value).split(/\s+/).filter(Boolean);
     let results = entries.filter((entry) =>
       (!state.grade || String(entry.grade) === state.grade) &&
       (!state.lesson || lessonKey(entry) === state.lesson) &&
-      (!state.savedOnly || saved.has(entry.id)) &&
       query.every((word) => normal(`${entry.term} ${entry.vi} ${entry.lessonTitle}`).includes(word))
     );
     if (byId('order').value === 'az') results = results.toSorted((a,b) => collator.compare(a.term,b.term));
     const shown = results.slice(0,state.limit);
-    byId('glossary-title').textContent = state.savedOnly ? 'Thuật ngữ đã lưu' : 'Bảng thuật ngữ';
     byId('result-count').textContent = results.length > shown.length ?
       `Hiển thị ${shown.length} / ${results.length} mục` : `${results.length} mục thuật ngữ`;
     cards.innerHTML = shown.map(card).join('');
     byId('empty').hidden = results.length > 0;
     byId('more-wrap').hidden = results.length <= shown.length;
-    byId('empty-title').textContent = state.savedOnly && saved.size === 0 ? 'Chưa có thuật ngữ đã lưu' : 'Không tìm thấy thuật ngữ';
-    byId('empty-details').textContent = state.savedOnly && saved.size === 0 ?
-      'Chọn biểu tượng đánh dấu trên một thẻ để lưu.' : 'Thử từ khóa khác hoặc chọn lại khối lớp và bài học.';
-    savedButton.setAttribute('aria-pressed', String(state.savedOnly));
+    byId('empty-title').textContent = 'Không tìm thấy thuật ngữ';
+    byId('empty-details').textContent = 'Thử từ khóa khác hoặc chọn lại khối lớp và bài học.';
     gradeButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.grade === state.grade)));
-    updateSavedCount();
   }
 
   function showFeedback(message) {
@@ -177,15 +165,10 @@
     if (saved.has(id)) saved.delete(id);
     else saved.add(id);
     storeSaved();
-    if (state.savedOnly) {
-      render();
-      (cards.querySelector('.save-term') || byId('reset')).focus();
-    } else {
-      button.setAttribute('aria-pressed', String(saved.has(id)));
-      button.setAttribute('aria-label', `${saved.has(id) ? 'Bỏ lưu' : 'Lưu'} ${lookup.get(id).term}`);
-      button.title = saved.has(id) ? 'Bỏ lưu' : 'Lưu thuật ngữ';
-      updateSavedCount();
-    }
+    const isSaved = saved.has(id);
+    button.setAttribute('aria-pressed', String(isSaved));
+    button.setAttribute('aria-label', `${isSaved ? 'Bỏ lưu' : 'Lưu'} ${lookup.get(id).term}`);
+    button.title = isSaved ? 'Bỏ lưu' : 'Lưu thuật ngữ';
   });
 
   function resetLimit() {
@@ -208,17 +191,6 @@
   byId('order').addEventListener('change', resetLimit);
   search.addEventListener('input', resetLimit);
   byId('search-form').addEventListener('submit', (event) => event.preventDefault());
-  savedButton.addEventListener('click', () => {
-    state.savedOnly = !state.savedOnly;
-    if (state.savedOnly) {
-      state.grade = '';
-      state.lesson = '';
-      search.value = '';
-      populateLessons();
-    }
-    resetLimit();
-    byId('glossary-title').focus();
-  });
   byId('more').addEventListener('click', () => {
     const previouslyShown = cards.children.length;
     state.limit += limitStep;
@@ -229,15 +201,13 @@
     search.value = '';
     state.grade = '';
     state.lesson = '';
-    state.savedOnly = false;
     populateLessons();
     resetLimit();
     search.focus();
   });
-  byId('help').addEventListener('click', () => byId('guide').showModal());
   document.addEventListener('keydown', (event) => {
     if (event.key === '/' && !event.altKey && !event.ctrlKey && !event.metaKey &&
-        !byId('guide').open && !['INPUT','SELECT','TEXTAREA'].includes(event.target.tagName) &&
+        !['INPUT','SELECT','TEXTAREA'].includes(event.target.tagName) &&
         !event.target.isContentEditable) {
       event.preventDefault();
       search.focus();
