@@ -9,8 +9,10 @@
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="style.css">
   <script defer src="entries.js"></script>
+  <script defer src="curriculum.js"></script>
   <script defer src="app.js"></script>
   <script defer src="challenge-data.js"></script>
+  <script defer src="lesson-questions.js"></script>
   <script defer src="challenge.js"></script>
 </head>
 <body>
@@ -209,13 +211,30 @@
           </select>
         </div>
         <div class="challenge-setting">
-          <label for="challenge-length">Số câu mỗi lượt</label>
-          <select id="challenge-length">
-            <option value="5">5 câu</option>
-            <option value="10">10 câu</option>
+          <label for="challenge-chapter">Chương</label>
+          <select id="challenge-chapter"></select>
+        </div>
+        <div class="challenge-setting">
+          <label for="challenge-lesson">Bài học</label>
+          <select id="challenge-lesson"></select>
+        </div>
+        <div class="challenge-setting">
+          <label for="challenge-level">Mức độ</label>
+          <select id="challenge-level">
+            <option value="">Từ dễ đến khó</option>
+            <option value="0">Cơ bản</option>
+            <option value="1">Vận dụng</option>
+            <option value="2">Nâng cao</option>
           </select>
         </div>
-        <button class="study-button challenge-primary" type="submit">Bắt đầu thử thách</button>
+        <div class="challenge-setting">
+          <label for="challenge-length">Số câu mỗi lượt</label>
+          <select id="challenge-length"></select>
+        </div>
+        <div class="challenge-start">
+          <p id="challenge-available" role="status"></p>
+          <button id="challenge-start" class="study-button challenge-primary" type="submit">Bắt đầu thử thách</button>
+        </div>
       </form>
       <div class="challenge-sheet" id="challenge-runner" hidden>
         <div class="challenge-toolbar">

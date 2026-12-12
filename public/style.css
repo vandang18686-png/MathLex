@@ -293,7 +293,11 @@ body:has(#voice option[value="uk"]:checked) .phonetics div:last-child dt {
 .challenge-heading h2 { color: var(--navy); font-size: clamp(25px, 3.8vw, 40px); letter-spacing: -.04em; }
 .challenge-heading p { margin-top: 6px; color: var(--muted); font-size: 14px; line-height: 1.5; }
 .challenge-sheet { padding: clamp(16px, 3vw, 29px); border: 1px solid var(--rule); border-radius: 16px; background: #fff; box-shadow: 0 8px 24px #1c365f0d; }
-.challenge-setup { display: grid; grid-template-columns: 1fr 1fr auto; gap: 14px; align-items: end; }
+.challenge-setup { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; align-items: end; }
+.challenge-setup .challenge-setting { grid-column: span 2; }
+.challenge-start { display: flex; justify-content: space-between; align-items: center; gap: 10px; grid-column: span 2; }
+#challenge-available { color: var(--muted); font-size: 12px; line-height: 1.4; }
+.challenge-start button { flex: none; }
 .challenge-setting { min-width: 0; }
 .challenge-setting label { display: block; margin-bottom: 7px; font-size: 13px; font-weight: 700; }
 .challenge-setting select { width: 100%; min-height: 44px; }
@@ -344,7 +348,12 @@ body:has(#voice option[value="uk"]:checked) .phonetics div:last-child dt {
   .mode-nav a .icon { width: 16px; height: 16px; }
   .challenge { width: calc(100% - 36px); }
   .challenge-setup { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .challenge-setup button { grid-column: 1 / -1; justify-self: start; }
+  .challenge-setup .challenge-setting { grid-column: auto; }
+  .challenge-start { grid-column: 1 / -1; }
   #challenge-answers { grid-template-columns: 1fr; }
 }
 #challenge-next { display: flex; width: fit-content; margin: 12px 0 0 auto; }
+
+@media (min-width: 601px) and (max-width: 820px) {
+  .challenge-start { align-items: flex-start; flex-direction: column; gap: 4px; }
+}

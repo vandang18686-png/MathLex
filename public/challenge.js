@@ -1,6 +1,15 @@
 (() => {
-  const bank = window.MATH_CHALLENGES;
   const get = (id) => document.getElementById(`challenge-${id}`);
+  const bank = window.MATH_CHALLENGES;
+  const { chapters, chapterByLesson, lessons } = window.MATH_CURRICULUM;
+  const levelLabels = ['Cơ bản', 'Vận dụng', 'Nâng cao'];
+  const gradeSelect = get('grade');
+  const chapterSelect = get('chapter');
+  const lessonSelect = get('lesson');
+  const levelSelect = get('level');
+  const sizeSelect = get('length');
+  const questionBank = Object.entries(bank).flatMap(([grade, items]) =>
+    items.map((item) => ({ ...item, grade, lessonKey: `${grade}-${item.lesson}` })));
   const setup = get('setup');
   const runner = get('runner');
   const summary = get('summary');
@@ -58,7 +67,7 @@
     const item = round.items[round.index];
     get('position').textContent = `Câu ${round.index + 1} / ${round.items.length}`;
     get('progress').value = round.index;
-    get('topic').textContent = `Lớp ${item.grade} · `;
+    get('topic').textContent = `Lớp ${item.grade} · Bài ${item.lesson} · ${levelLabels[item.level]} · `;
     get('topic-name').textContent = item.topic;
     get('question').textContent = item.question;
     answers.replaceChildren(...item.choices.map((choice, i) => {
@@ -86,11 +95,69 @@
     get('question').focus();
   }
 
-  function startRound(grade, size) {
-    const grades = grade ? [grade] : Object.keys(bank);
-    const pool = grades.flatMap((key) => bank[key].map((item) => ({ ...item, grade: key })));
+  function matchesGrade(grade) {
+    return !gradeSelect.value || String(grade) === gradeSelect.value;
+  }
+
+  function matchesChapter(key) {
+    return !chapterSelect.value || chapterByLesson.get(key) === chapterSelect.value;
+  }
+
+  function populateChapters() {
+    const options = chapters.filter((item) => matchesGrade(item.grade)).map((item) => {
+      const prefix = gradeSelect.value ? '' : `Lớp ${item.grade} · `;
+      return new Option(prefix + item.label, item.key);
+    });
+    chapterSelect.replaceChildren(new Option('Tất cả chương', ''), ...options);
+  }
+
+  function populateLessons() {
+    const options = [];
+    for (const item of lessons) {
+      const key = `${item.grade}-${item.lesson}`;
+      if (!matchesGrade(item.grade) || !matchesChapter(key)) continue;
+      const prefix = gradeSelect.value || chapterSelect.value ? '' : `Lớp ${item.grade} · `;
+      options.push(new Option(`${prefix}Bài ${item.lesson} · ${item.lessonTitle}`, key));
+    }
+    lessonSelect.replaceChildren(new Option('Tất cả bài học', ''), ...options);
+  }
+
+  function questionsInScope() {
+    return questionBank.filter((item) =>
+      matchesGrade(item.grade) &&
+      matchesChapter(item.lessonKey) &&
+      (!lessonSelect.value || lessonSelect.value === item.lessonKey) &&
+      (!levelSelect.value || Number(levelSelect.value) === item.level));
+  }
+
+  function updateSizes() {
+    const previous = Number(sizeSelect.value);
+    const total = questionsInScope().length;
+    const sizes = [...new Set([Math.min(5, total), Math.min(10, total)])].filter(Boolean);
+    sizeSelect.replaceChildren(...sizes.map((size) => new Option(
+      total <= 10 && size === total ? `Tất cả ${total} câu` : `${size} câu`, String(size))));
+    if (sizes.includes(previous)) sizeSelect.value = String(previous);
+    sizeSelect.disabled = !total;
+    get('start').disabled = !total;
+    get('available').textContent = total ? `${total} câu phù hợp` : 'Chưa có câu hỏi phù hợp.';
+  }
+
+  function questionsForRound(pool, size) {
+    const levels = levelLabels.map((_, level) => shuffle(pool.filter((item) => item.level === level)));
+    const selected = [];
+    // Draw across levels before ordering the round, so a short mixed round includes all available levels.
+    for (let i = 0; selected.length < size; i++) {
+      for (const items of levels) {
+        if (items[i] && selected.length < size) selected.push(items[i]);
+      }
+    }
+    return selected.sort((a, b) => a.level - b.level);
+  }
+
+  function startRound(pool, size) {
+    if (!size || size > pool.length) return;
     round = {
-      items: shuffle(pool).slice(0, size).map((item) => ({ ...item, choices: shuffle(item.options) })),
+      items: questionsForRound(pool, size).map((item) => ({ ...item, choices: shuffle(item.options) })),
       index: 0,
       results: [],
       finished: false,
@@ -156,9 +223,24 @@
     get('summary-title').focus();
   }
 
+  gradeSelect.addEventListener('change', () => {
+    populateChapters();
+    populateLessons();
+    updateSizes();
+  });
+  chapterSelect.addEventListener('change', () => {
+    populateLessons();
+    updateSizes();
+  });
+  lessonSelect.addEventListener('change', updateSizes);
+  levelSelect.addEventListener('change', updateSizes);
+  populateChapters();
+  populateLessons();
+  updateSizes();
+
   setup.addEventListener('submit', (event) => {
     event.preventDefault();
-    startRound(get('grade').value, Number(get('length').value));
+    startRound(questionsInScope(), Number(sizeSelect.value));
   });
   answers.addEventListener('change', () => { check.disabled = false; });
   get('answer-form').addEventListener('submit', gradeAnswer);
@@ -175,7 +257,7 @@
     round = undefined;
     syncClock();
     show(setup);
-    get('grade').focus();
+    gradeSelect.focus();
   }
 
   get('cancel').addEventListener('click', configure);

@@ -216,3 +216,16 @@ window.MATH_CHALLENGES = {
     },
   ],
 };
+
+
+// Assign the original mixed challenges to the lesson and level they practise.
+const originalChallengeTopics = {
+  10: [[2,0], [4,1], [6,1], [11,1], [13,0], [16,1], [21,1], [24,1], [26,0], [20,2]],
+  11: [[4,1], [6,0], [9,1], [11,1], [16,1], [20,1], [27,1], [30,1], [31,1], [17,1]],
+  12: [[1,1], [7,0], [9,0], [12,1], [14,0], [18,1], [5,1], [12,2], [17,0], [19,2]],
+};
+for (const [grade, topics] of Object.entries(originalChallengeTopics)) {
+  for (const [index, [lesson, level]] of topics.entries()) {
+    Object.assign(window.MATH_CHALLENGES[grade][index], { lesson, level });
+  }
+}
