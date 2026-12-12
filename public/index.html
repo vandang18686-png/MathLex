@@ -32,7 +32,7 @@
     <header class="masthead">
       <div class="container mast-inner">
         <div>
-          <h1>Thuật ngữ Toán<br><span>Anh - Việt</span></h1>
+          <h1>Thuật ngữ Toán<br> <span>Anh - Việt</span></h1>
           <p>Lớp 10–12 · <strong id="total-count">644</strong> thuật ngữ, <strong id="lesson-count">79</strong> bài học</p>
         </div>
         <form id="search-form" role="search">
@@ -156,17 +156,19 @@
                 <span class="study-flip-label"><svg class="icon" aria-hidden="true"><use href="#flip-icon"/></svg><span id="study-flip-label">Lật thẻ</span></span>
               </button>
               <div class="study-answer" id="study-answer" hidden>
-                <p class="study-meaning" id="study-meaning" lang="vi"></p>
-                <dl class="phonetics study-ipa">
-                  <div><dt aria-label="Phiên âm Anh–Mỹ">US</dt><dd class="ipa" id="study-us"></dd></div>
-                  <div><dt aria-label="Phiên âm Anh–Anh">UK</dt><dd class="ipa" id="study-uk"></dd></div>
-                </dl>
-                <div class="study-example">
-                  <div>
-                    <p class="example-text" id="study-example" lang="en"></p>
-                    <p class="example-translation" id="study-example-vi" lang="vi"></p>
+                <div class="study-answer-body" tabindex="0" role="region" aria-label="Nghĩa và ví dụ">
+                  <p class="study-meaning" id="study-meaning" lang="vi"></p>
+                  <dl class="phonetics study-ipa">
+                    <div><dt aria-label="Phiên âm Anh–Mỹ">US</dt><dd class="ipa" id="study-us"></dd></div>
+                    <div><dt aria-label="Phiên âm Anh–Anh">UK</dt><dd class="ipa" id="study-uk"></dd></div>
+                  </dl>
+                  <div class="study-example">
+                    <div>
+                      <p class="example-text" id="study-example" lang="en"></p>
+                      <p class="example-translation" id="study-example-vi" lang="vi"></p>
+                    </div>
+                    <div id="study-example-audio"></div>
                   </div>
-                  <div id="study-example-audio"></div>
                 </div>
                 <div class="study-rating" role="group" aria-label="Tự đánh giá">
                   <button class="study-button" id="study-again" type="button" aria-pressed="false">Cần ôn</button>
