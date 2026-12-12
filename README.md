@@ -1,4 +1,4 @@
-# Dang360 · Từ điển Toán Anh–Việt
+# DANG360 · Từ điển Toán Anh–Việt
 
 Webapp tĩnh cho 644 mục thuộc 79 bài Toán lớp 10–12. Mỗi mục có nghĩa tiếng Việt, IPA Anh–Mỹ và Anh–Anh, ví dụ tiếng Anh và bản đọc MP3 riêng cho thuật ngữ và câu ví dụ ở cả hai giọng Anh–Mỹ và Anh–Anh. Các câu ví dụ được lấy từ bảng gốc hoặc bổ sung cho các mục chỉ có thuật ngữ và nghĩa.
 
