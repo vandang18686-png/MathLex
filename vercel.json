@@ -5,7 +5,7 @@
   "outputDirectory": "public",
   "headers": [
     {
-      "source": "/audio/:track*",
+      "source": "/audio-v2/:track*",
       "headers": [
         {
           "key": "Cache-Control",

@@ -1,6 +1,6 @@
 # MathLex · Từ điển Toán Anh–Việt
 
-Webapp tĩnh cho 644 mục thuộc 79 bài Toán lớp 10–12. Mỗi mục có nghĩa tiếng Việt, IPA Anh–Mỹ và Anh–Anh, ví dụ tiếng Anh và hai tệp MP3 riêng. Âm thanh dùng giọng Anh–Mỹ tổng hợp. Các câu ví dụ được lấy từ bảng gốc hoặc bổ sung cho các mục chỉ có thuật ngữ và nghĩa.
+Webapp tĩnh cho 644 mục thuộc 79 bài Toán lớp 10–12. Mỗi mục có nghĩa tiếng Việt, IPA Anh–Mỹ và Anh–Anh, ví dụ tiếng Anh và bản đọc MP3 riêng cho thuật ngữ và câu ví dụ ở cả hai giọng Anh–Mỹ và Anh–Anh. Các câu ví dụ được lấy từ bảng gốc hoặc bổ sung cho các mục chỉ có thuật ngữ và nghĩa.
 
 ## Mở ứng dụng
 
@@ -32,6 +32,13 @@ npx vercel --prod
 ## Nội dung
 
 - `public/entries.js` chứa dữ liệu thuật ngữ, phiên âm, ví dụ và đường dẫn MP3.
-- `audio-packs/` chứa 1.288 bản đọc. Khi cập nhật từ hoặc câu tiếng Anh, đặt MP3 tương ứng trong `public/audio/` để bản mới được ưu tiên.
+- `audio-packs/` chứa 2.576 bản đọc. Khi cập nhật từ hoặc câu tiếng Anh, đặt MP3 tương ứng trong `public/audio-v2/us/` và `public/audio-v2/uk/` để bản mới được ưu tiên.
 - Danh sách từ đánh dấu lưu trong trình duyệt thiết bị đang dùng.
 - Tệp giấy phép phông chữ nằm trong `public/assets/`.
+
+## Nguồn giọng đọc
+
+- **UK** — [Piper Cori](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_GB/cori/medium/MODEL_CARD), sử dụng dữ liệu Hi-Fi Multi-Speaker English TTS Dataset của NVIDIA Corporation theo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **US** — [Piper LJSpeech](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/ljspeech/high/MODEL_CARD), sử dụng dữ liệu [LJ Speech](https://keithito.com/LJ-Speech-Dataset/) thuộc phạm vi công cộng.
+
+Các tệp trên trang được tổng hợp từ lời đọc đã hiệu chỉnh cho thuật ngữ và ký hiệu Toán, sau đó mã hóa thành MP3.

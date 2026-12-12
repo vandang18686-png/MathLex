@@ -73,9 +73,14 @@
           <h2 id="glossary-title" tabindex="-1">Bảng thuật ngữ</h2>
           <p id="result-count" aria-live="polite"></p>
         </div>
-        <label class="order-control"><span>Sắp xếp</span>
+        <div class="result-controls">
+          <label class="order-control voice-control"><span>Giọng đọc</span>
+            <select id="voice"><option value="us">Anh–Mỹ (US)</option><option value="uk">Anh–Anh (UK)</option></select>
+          </label>
+          <label class="order-control"><span>Sắp xếp</span>
           <select id="order"><option value="lesson">Theo bài học</option><option value="az">Tiếng Anh A–Z</option></select>
-        </label>
+          </label>
+        </div>
       </div>
       <div id="cards" class="cards"></div>
       <div id="empty" class="empty" hidden>
@@ -90,13 +95,13 @@
   </main>
   <footer class="container footer">
     <span class="footer-brand">MathLex</span>
-    <span>Toán THPT · IPA Anh–Mỹ và Anh–Anh · Âm thanh giọng Anh–Mỹ tổng hợp</span>
+    <span>Toán THPT · IPA Anh–Mỹ và Anh–Anh · Bản đọc Anh–Mỹ và Anh–Anh</span>
   </footer>
   <dialog id="guide" aria-labelledby="guide-title">
     <form method="dialog"><button class="icon-button close-dialog" aria-label="Đóng hướng dẫn"><svg class="icon" aria-hidden="true"><use href="#close-icon"/></svg></button></form>
     <h2 id="guide-title">Cách tra cứu và nghe</h2>
     <p>Tìm bằng tiếng Anh hoặc tiếng Việt. Thầy cô và học sinh có thể lọc theo lớp, chọn bài học và lưu từ bằng biểu tượng đánh dấu.</p>
-    <p>Nút loa ở đầu thẻ phát thuật ngữ. Nút loa dưới phần <strong>Ví dụ</strong> phát cả câu tiếng Anh. Các bản thu dùng giọng Anh–Mỹ tổng hợp.</p>
+    <p>Nút loa ở đầu thẻ phát thuật ngữ. Nút loa dưới phần <strong>Ví dụ</strong> phát cả câu tiếng Anh. Chọn <strong>Giọng đọc</strong> để nghe bản Anh–Mỹ hoặc Anh–Anh cho cả thuật ngữ và câu ví dụ.</p>
     <p><strong>US</strong> là phiên âm Anh–Mỹ và <strong>UK</strong> là phiên âm Anh–Anh. Dấu <span class="ipa">ˈ</span> đứng trước âm tiết mang trọng âm chính.</p>
   </dialog>
   <p id="audio-status" class="audio-status" role="status" hidden></p>

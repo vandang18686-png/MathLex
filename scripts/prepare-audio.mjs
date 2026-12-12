@@ -5,9 +5,9 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const output = fileURLToPath(new URL("../public/audio/", import.meta.url));
+const output = fileURLToPath(new URL("../public/audio-v2/", import.meta.url));
 const packs = readdirSync(new URL("../audio-packs/", import.meta.url))
-  .filter((name) => /^audio-\d+\.tar\.gz$/.test(name))
+  .filter((name) => /^voices-\d+\.tar\.gz$/.test(name))
   .sort();
 
 if (!packs.length) throw new Error("Không tìm thấy gói âm thanh MathLex.");
@@ -21,16 +21,23 @@ try {
       throw new Error(`Không thể giải nén ${pack}: ${result.error?.message ?? result.stderr}`);
     }
   }
-  for (const name of readdirSync(staged)) {
-    try {
-      copyFileSync(join(staged, name), join(output, name), constants.COPYFILE_EXCL);
-    } catch (error) {
-      if (error.code !== "EEXIST") throw error;
+  for (const region of ["us", "uk"]) {
+    const source = join(staged, region);
+    const destination = join(output, region);
+    mkdirSync(destination, { recursive: true });
+    for (const name of readdirSync(source)) {
+      try {
+        copyFileSync(join(source, name), join(destination, name), constants.COPYFILE_EXCL);
+      } catch (error) {
+        if (error.code !== "EEXIST") throw error;
+      }
     }
   }
 } finally {
   rmSync(staged, { recursive: true, force: true });
 }
 
-const tracks = readdirSync(output).filter((name) => name.endsWith(".mp3"));
-console.log(`MathLex đã chuẩn bị ${tracks.length} tệp MP3.`);
+for (const region of ["us", "uk"]) {
+  const tracks = readdirSync(join(output, region)).filter((name) => name.endsWith(".mp3"));
+  console.log(`MathLex đã chuẩn bị ${tracks.length} tệp MP3 cho giọng ${region.toUpperCase()}.`);
+}

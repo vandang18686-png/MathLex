@@ -8,6 +8,7 @@
   const gradeButtons = [...document.querySelectorAll('[data-grade]')];
   const player = byId('player');
   const audioStatus = byId('audio-status');
+  const voice = byId('voice');
   const limitStep = 18;
   const saved = loadSaved();
   const collator = new Intl.Collator('en', { sensitivity: 'base', numeric: true });
@@ -15,6 +16,11 @@
   const lessons = [...new Map(entries.map((entry) => [lessonKey(entry), entry])).values()];
   const lookup = new Map(entries.map((entry) => [entry.id, entry]));
   const state = { grade: '', lesson: '', savedOnly: false, limit: limitStep };
+  try {
+    voice.value = localStorage.getItem('mathlex-voice') === 'uk' ? 'uk' : 'us';
+  } catch {
+    voice.value = 'us';
+  }
   let active = null;
   let feedbackTimer;
 
@@ -46,11 +52,16 @@
     return `<svg class="icon" aria-hidden="true"><use href="#${name}-icon"></use></svg>`;
   }
 
+  function audioTitle(field) {
+    const accent = voice.value === 'uk' ? 'Anh–Anh' : 'Anh–Mỹ';
+    return `${field === 'term' ? 'Nghe thuật ngữ' : 'Nghe ví dụ'} · ${accent}`;
+  }
+
   function audioButton(entry, field) {
     const key = `${entry.id}-${field}`;
     const isPlaying = active === key;
     const label = `${isPlaying ? 'Dừng phát' : 'Nghe'} ${field === 'term' ? 'thuật ngữ' : 'ví dụ của'} ${entry.term}`;
-    return `<button type="button" class="audio-button" data-audio="${field}" data-id="${entry.id}" aria-label="${escape(label)}" aria-pressed="${isPlaying}" title="${field === 'term' ? 'Nghe thuật ngữ' : 'Nghe ví dụ'} · giọng Anh–Mỹ">${icon(isPlaying ? 'pause' : 'speaker')}</button>`;
+    return `<button type="button" class="audio-button" data-audio="${field}" data-id="${entry.id}" aria-label="${escape(label)}" aria-pressed="${isPlaying}" title="${audioTitle(field)}">${icon(isPlaying ? 'pause' : 'speaker')}</button>`;
   }
 
   function card(entry) {
@@ -125,6 +136,7 @@
       const playing = active === `${entry.id}-${field}`;
       button.setAttribute('aria-pressed', String(playing));
       button.setAttribute('aria-label', `${playing ? 'Dừng phát' : 'Nghe'} ${field === 'term' ? 'thuật ngữ' : 'ví dụ của'} ${entry.term}`);
+      button.title = audioTitle(field);
       button.innerHTML = icon(playing ? 'pause' : 'speaker');
     }
   }
@@ -143,7 +155,8 @@
     }
     player.pause();
     active = key;
-    player.src = field === 'term' ? entry.termAudio : entry.exampleAudio;
+    const track = field === 'term' ? entry.termAudio : entry.exampleAudio;
+    player.src = `audio-v2/${voice.value}/${track.slice(track.lastIndexOf('/')+1)}`;
     updateAudioButtons();
     player.play().catch((error) => {
       if (active !== key || error.name === 'AbortError') return;
@@ -229,6 +242,12 @@
       event.preventDefault();
       search.focus();
     }
+  });
+  voice.addEventListener('change', () => {
+    player.pause();
+    audioDone();
+    try { localStorage.setItem('mathlex-voice', voice.value); }
+    catch { /* Preference lasts for the current page when storage is unavailable. */ }
   });
   player.addEventListener('ended', audioDone);
   byId('total-count').textContent = String(entries.length);
