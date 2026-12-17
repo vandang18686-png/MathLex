@@ -16,18 +16,31 @@
     const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=label;b.onclick=fn;return b;
   };
   const node=(name,text,cls='')=>{const e=document.createElement(name);e.textContent=text;e.className=cls;return e};
+  let pausedButton=null;
+  function indicate(b,playing){
+    if(!b.dataset.label)b.dataset.label=b.getAttribute('aria-label')||'Nghe '+b.textContent.slice(1).trim();
+    b.textContent=b.textContent.replace(/^(▶|❚❚)/,playing?'❚❚':'▶');
+    b.setAttribute('aria-pressed',String(playing));
+    b.setAttribute('aria-label',b.dataset.label.replace(/^Nghe/,playing?'Tạm dừng':'Nghe'));
+  }
   function stop(){
     player.pause();
-    if(active)active.setAttribute('aria-pressed','false');
-    active=null;
+    if(pausedButton)indicate(pausedButton,false);
+    if(active)indicate(active,false);
+    active=pausedButton=null;
   }
   function play(r,v,b){
-    const wasPlaying=active===b;
-    stop();if(wasPlaying)return;
+    if(active===b){
+      stop();pausedButton=b;
+      b.setAttribute('aria-label',b.dataset.label.replace(/^Nghe/,'Tiếp tục'));
+      return;
+    }
+    const resume=pausedButton===b;
+    stop();
     $('formula-error').textContent='';
-    player.src='formula-audio/'+v+'/'+r.id+'.mp3';
+    if(!resume)player.src='formula-audio/'+v+'/'+r.id+'.mp3';
     player.playbackRate=Number($('formula-speed').value);
-    active=b;b.setAttribute('aria-pressed','true');
+    active=b;indicate(b,true);
     player.play().catch(err=>{
       if(err.name!=='AbortError'&&active===b){ stop();$('formula-error').textContent='Chưa phát được âm thanh. Hãy kiểm tra kết nối và thử lại.'; }
     });
