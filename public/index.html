@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1c365f">
+  <meta name="theme-color" content="#112e49">
   <meta name="description" content="Tra cứu thuật ngữ Toán song ngữ lớp 10–12, đối chiếu IPA Anh–Mỹ và Anh–Anh, nghe cách đọc thuật ngữ và câu ví dụ.">
-  <title>DANG360 · Từ điển Toán Anh - Việt</title>
-  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <title>DANG360 Math · Từ điển Toán Anh - Việt</title>
+  <link rel="icon" href="assets/dang360.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script defer src="entries.js"></script>
   <script defer src="curriculum.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="app.js?v=math1"></script>
   <script defer src="challenge-data.js"></script>
   <script defer src="lesson-questions.js"></script>
   <script defer src="challenge.js"></script>
-</head>
+<link rel="stylesheet" href="math.css"></head>
 <body>
   <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4 4"/></symbol>
@@ -34,29 +34,38 @@
   </svg>
   <a class="skip-link" href="#glossary">Đến bảng thuật ngữ</a>
   <main>
-    <header class="masthead">
+    <nav class="mode-nav" aria-label="Chế độ học">
+      <div class="container"><div class="wordmark"><img src="assets/dang360.svg" alt="">DANG360 <span>Math</span></div>
+        <a href="#glossary" id="glossary-link" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#search-icon"/></svg>Tra cứu</a>
+        <a href="#flashcards" id="study-link"><svg class="icon" aria-hidden="true"><use href="#study-icon"/></svg>Thẻ ghi nhớ</a>
+        <a href="#challenge" id="challenge-link"><svg class="icon" aria-hidden="true"><use href="#challenge-icon"/></svg>Thử thách</a>
+      <button id="saved-link" aria-pressed="false">Đã lưu (<span id="saved-count">0</span>)</button></div></nav><header class="masthead container"><svg class="art" aria-hidden="true" viewBox="0 0 490 327" xmlns="http://www.w3.org/2000/svg">
+<defs><pattern id="g" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" stroke="#a3fff0" opacity=".14" fill="none"/></pattern><linearGradient id="page"><stop stop-color="#faffff"/><stop offset="1" stop-color="#a8dcd9"/></linearGradient></defs>
+<rect width="490" height="327" fill="url(#g)"/>
+<g transform="rotate(-8 245 180)"><path d="M43 158L210 121 428 162 414 267 226 300 46 248Z" fill="#007869" stroke="#52dec3" stroke-width="4"/>
+<path d="M53 150L227 206 418 153V255L225 289 53 238Z" fill="#8cbfbf"/>
+<path d="M53 150Q158 122 228 183L225 281Q157 224 53 230Z" fill="url(#page)"/>
+<path d="M228 183Q311 123 418 153V246Q303 224 225 281Z" fill="#effffc"/>
+<path d="M78 172Q143 160 198 192M78 188Q143 176 198 208M78 204Q143 192 160 215M264 218Q313 191 393 199M264 234Q313 207 393 215" fill="none" stroke="#99c9cb" stroke-width="4"/>
+<path d="M306 240L337 234V289L321 279 305 296Z" fill="#ff984f"/></g>
+<g fill="none" stroke="#52dec3" stroke-width="3"><path d="M105 134H399l-10 -6m10 6-10 6M235 211V22l-6 10m6-10 6 10"/><path d="M139 43Q235 309 331 43" stroke="#ff984f" stroke-width="7" stroke-linecap="round"/><circle cx="291" cy="131" r="7" fill="#ff984f" stroke="white"/></g>
+<g fill="white" font-family="Georgia" font-style="italic" font-size="22"><text x="405" y="120">x</text><text x="211" y="32">y</text><text x="351" y="65">f(x)</text><text x="55" y="94" fill="#52dec3" font-size="40">∑</text></g></svg>
       <div class="container mast-inner">
         <div>
           <h1>Thuật ngữ Toán<br> <span>Anh - Việt</span></h1>
-          <p><strong>DANG360</strong> · Lớp 10–12 · <strong id="total-count">644</strong> thuật ngữ, <strong id="lesson-count">79</strong> bài học</p>
+          <p>Lớp 10–12 · <strong id="total-count">644</strong> thuật ngữ, <strong id="lesson-count">79</strong> bài học</p>
         </div>
         <form id="search-form" role="search">
-          <label class="search-label" for="query">Tra cứu thuật ngữ</label>
+          <label class="sr-only" for="query">Tra cứu thuật ngữ</label>
           <div class="search-box">
             <svg class="icon" aria-hidden="true"><use href="#search-icon"/></svg>
-            <input id="query" type="search" placeholder="Nhập từ tiếng Anh hoặc tiếng Việt" autocomplete="off">
-            <kbd aria-hidden="true">/</kbd>
+            <input id="query" type="search" placeholder="Nhập từ tiếng Anh hoặc Việt" autocomplete="off">
+            <button class="lookup">Tra cứu →</button>
           </div>
         </form>
       </div>
     </header>
-    <nav class="mode-nav" aria-label="Chế độ học">
-      <div class="container">
-        <a href="#glossary" id="glossary-link" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#search-icon"/></svg>Tra cứu</a>
-        <a href="#flashcards" id="study-link"><svg class="icon" aria-hidden="true"><use href="#study-icon"/></svg>Thẻ ghi nhớ</a>
-        <a href="#challenge" id="challenge-link"><svg class="icon" aria-hidden="true"><use href="#challenge-icon"/></svg>Thử thách</a>
-      </div>
-    </nav>
+    
     <section class="container workspace" id="glossary" aria-labelledby="glossary-title">
       <aside class="filter-panel" aria-label="Bộ lọc và giọng đọc">
         <details class="filter-disclosure" open>
@@ -87,7 +96,7 @@
       <div class="results">
         <div class="result-heading">
           <div>
-            <h2 id="glossary-title" tabindex="-1">Bảng thuật ngữ</h2>
+            <h2 id="glossary-title" tabindex="-1">Khám phá thuật ngữ</h2>
             <p id="result-count" aria-live="polite"></p>
           </div>
           <label class="order-control"><span class="sr-only">Sắp xếp</span>

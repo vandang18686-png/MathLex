@@ -11,6 +11,21 @@
   const studyVoice = byId('study-voice');
   const limitStep = 18;
   const saved = loadSaved();
+  let savedOnly = false;
+  const savedLink = byId('saved-link');
+  function showSavedState() {
+    byId('saved-count').textContent = saved.size;
+    savedLink.setAttribute('aria-pressed', String(savedOnly));
+    byId('glossary-title').textContent = savedOnly ? 'Thuật ngữ đã lưu' : 'Khám phá thuật ngữ';
+  }
+  savedLink.onclick = () => {
+    savedOnly = !savedOnly || byId('glossary').hidden;
+    if (byId('glossary').hidden) location.hash = 'glossary';
+    search.value = state.grade = state.lesson = '';
+    populateLessons();
+    resetLimit();
+  };
+  byId('glossary-link').addEventListener('click', () => { savedOnly=false; resetLimit(); });
   const collator = new Intl.Collator('en', { sensitivity: 'base', numeric: true });
   const lessonKey = (entry) => `${entry.grade}-${entry.lesson}`;
   const lessons = [...new Map(entries.map((entry) => [lessonKey(entry), entry])).values()];
@@ -82,15 +97,14 @@
         <div><dt aria-label="Phiên âm Anh–Mỹ">US</dt><dd class="ipa">${escape(entry.us)}</dd></div>
         <div><dt aria-label="Phiên âm Anh–Anh">UK</dt><dd class="ipa">${escape(entry.uk)}</dd></div>
       </dl>
-      <div class="example">
+      <details><summary>Ví dụ song ngữ</summary><div class="example">
         <div>
           <p class="example-label">Ví dụ</p>
           <p class="example-text" lang="en">${escape(entry.example)}</p>
           ${exampleTranslation}
         </div>
         ${audioButton(entry,'example')}
-      </div>
-    </article>`;
+      </div></details></article>`;
   }
 
   function populateLessons() {
@@ -105,7 +119,8 @@
 
   function render() {
     const query = normal(search.value).split(/\s+/).filter(Boolean);
-    let results = entries.filter((entry) =>
+    showSavedState();
+    let results = entries.filter((entry) => (!savedOnly || saved.has(entry.id)) &&
       (!state.grade || String(entry.grade) === state.grade) &&
       (!state.lesson || lessonKey(entry) === state.lesson) &&
       query.every((word) => normal(`${entry.term} ${entry.vi} ${entry.lessonTitle}`).includes(word))
@@ -118,7 +133,7 @@
     byId('empty').hidden = results.length > 0;
     byId('more-wrap').hidden = results.length <= shown.length;
     byId('empty-title').textContent = 'Không tìm thấy thuật ngữ';
-    byId('empty-details').textContent = 'Thử từ khóa khác hoặc chọn lại khối lớp và bài học.';
+    byId('empty-details').textContent = savedOnly && !saved.size ? 'Chọn biểu tượng đánh dấu trên thẻ để lưu thuật ngữ.' : 'Thử từ khóa khác hoặc chọn lại khối lớp và bài học.';
     gradeButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.grade === state.grade)));
   }
 
@@ -177,6 +192,8 @@
     if (saved.has(id)) saved.delete(id);
     else saved.add(id);
     storeSaved();
+    showSavedState();
+    if (savedOnly) render();
     const isSaved = saved.has(id);
     button.setAttribute('aria-pressed', String(isSaved));
     button.setAttribute('aria-label', `${isSaved ? 'Bỏ lưu' : 'Lưu'} ${lookup.get(id).term}`);
@@ -378,7 +395,7 @@
   });
   byId('order').addEventListener('change', resetLimit);
   search.addEventListener('input', resetLimit);
-  byId('search-form').addEventListener('submit', (event) => event.preventDefault());
+  byId('search-form').addEventListener('submit', (event) => { event.preventDefault(); byId('glossary-title').focus(); byId('glossary').scrollIntoView(); });
   byId('more').addEventListener('click', () => {
     const previouslyShown = cards.children.length;
     state.limit += limitStep;
@@ -386,6 +403,7 @@
     cards.children[previouslyShown]?.querySelector('[data-audio]').focus();
   });
   byId('reset').addEventListener('click', () => {
+    savedOnly = false;
     search.value = '';
     state.grade = '';
     state.lesson = '';
