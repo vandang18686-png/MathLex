@@ -11,13 +11,13 @@
   <script defer src="entries.js"></script>
   <script defer src="curriculum.js"></script>
   <script defer src="vectors.js"></script>
-  <script defer src="app.js?v=math5"></script>
+  <script defer src="app.js?v=9"></script>
   <script defer src="challenge-data.js"></script>
   <script defer src="lesson-questions.js"></script>
   <script defer src="challenge.js?v=8"></script>
 <link rel="stylesheet" href="math.css?v=math4"><link rel="stylesheet" href="formula.css?v=8">
 <script defer src="formula-data.js"></script>
-<script defer src="formula.js?v=8"></script></head>
+<script defer src="formula.js?v=8"></script><link rel="stylesheet" href="talk.css?v=9"><script defer src="talk.js?v=9"></script></head>
 <body>
   <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4 4"/></symbol>
@@ -43,6 +43,7 @@
         <a href="#flashcards" id="study-link"><svg class="icon" aria-hidden="true"><use href="#study-icon"/></svg>Thẻ ghi nhớ</a>
         <a href="#formulas" id="formula-link"><span aria-hidden="true" class="sigma">∑</span>Đọc công thức</a>
         <a href="#challenge" id="challenge-link"><svg class="icon" aria-hidden="true"><use href="#challenge-icon"/></svg>Thử thách</a>
+        <a href="#classroom" id="talk-link">Giao tiếp</a>
       <button id="saved-link" aria-pressed="false">Từ đã lưu (<span id="saved-count">0</span>)</button></div></nav><header class="masthead container"><svg class="art" aria-hidden="true" viewBox="0 0 490 327" xmlns="http://www.w3.org/2000/svg">
 <defs><pattern id="g" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" stroke="#a3fff0" opacity=".14" fill="none"/></pattern><linearGradient id="page"><stop stop-color="#faffff"/><stop offset="1" stop-color="#a8dcd9"/></linearGradient></defs>
 <rect width="490" height="327" fill="url(#g)"/>
@@ -313,6 +314,23 @@
     <button id="formula-more">Xem thêm</button>
   </div>
   <p class="formula-note">Phiên âm tham khảo được tạo tự động. Một số công thức có nhiều cách đọc đúng. Giả sử các biểu thức đều xác định.</p>
+</section>
+<section id="classroom" class="container" hidden aria-labelledby="talk-title">
+ <div class="formula-head"><div><p>TIẾNG ANH TRONG LỚP TOÁN</p><h1 id="talk-title">Giao tiếp toán học</h1><div>Nghe câu hỏi, tự trả lời rồi đối chiếu với câu mẫu.</div></div></div>
+ <div id="talk-topics" role="group" aria-label="Chủ đề hội thoại"></div>
+ <div class="talk-options">
+ <select id="talk-voice" aria-label="Giọng đọc"><option value="us">Anh–Mỹ</option><option value="uk">Anh–Anh</option></select>
+ <select id="talk-speed" aria-label="Tốc độ đọc"><option value="1">Tốc độ 1×</option><option value=".75">Chậm 0,75×</option></select>
+ <label><input type="checkbox" id="talk-translation" checked> Tiếng Việt</label>
+ <label><input type="checkbox" id="talk-practice"> Tự trả lời</label>
+ </div>
+ <article class="talk-panel">
+ <div id="talk-step" aria-live="polite"></div>
+ <div id="talk-turns"></div>
+ <div id="talk-error" role="alert"></div>
+ <div class="talk-foot"><button id="talk-prev">← Câu trước</button><button id="talk-next">Câu sau →</button></div>
+ </article>
+ <p class="formula-note">Giọng đọc tổng hợp. Mỗi câu hỏi có một câu trả lời gợi ý.</p>
 </section>
 </main>
   <footer class="site-footer">

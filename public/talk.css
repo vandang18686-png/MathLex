@@ -1,0 +1,37 @@
+@media(max-width:1220px){
+.mode-nav .container{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px 12px;padding-block:10px}
+.mode-nav .wordmark{grid-column:1/-1;width:auto;min-height:44px}
+.mode-nav #saved-link{position:absolute;right:0;top:12px}
+}
+@media(max-width:740px){
+.mode-nav .container{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.mode-nav a{grid-column:span 2;font-size:clamp(12px,3.3vw,15px)}
+.mode-nav #formula-link{grid-column:span 3;grid-row:3}
+.mode-nav #talk-link{grid-column:span 3}
+}
+#classroom{padding-block:22px 50px}
+#talk-title{font-size:clamp(26px,4vw,44px);letter-spacing:-.04em;margin:8px 0}
+#classroom button,#classroom select{font:600 15px "Segoe UI",sans-serif;border:1px solid var(--rule);color:var(--ink);background:white;min-height:44px;padding:8px 14px;border-radius:11px;cursor:pointer}
+#classroom button:is([aria-pressed=true],:hover:not(:disabled)),#classroom #talk-next{color:white;background:#007869}
+#classroom button:disabled{opacity:.45;cursor:default}
+#talk-topics,.talk-options,.talk-foot,#talk-turns>div>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#talk-topics{margin:22px 0 12px}
+.talk-options label{display:flex;align-items:center;gap:6px;font-weight:600;min-height:40px}
+.talk-options input{width:18px;height:18px;accent-color:#007869}
+.talk-panel{margin:14px auto;background:white;border:1px solid var(--rule);border-radius:20px;padding:clamp(14px,3vw,30px)}
+#talk-step{font-weight:700;color:#006a5b}
+#talk-turns>div{padding:14px 20px;background:#f0f5fa;border-radius:4px 18px 18px;margin:14px 7% 14px 0}
+#talk-turns>div+div{background:#e6f8f1;border-radius:18px 4px 18px 18px;margin:14px 0 14px 7%}
+.talk-foot,#talk-turns>div>div{justify-content:space-between}
+#talk-turns p{margin:6px 0;color:#465f70;line-height:1.45}
+#talk-turns p[lang]{font-size:clamp(18px,2vw,23px);color:#112e49;font-weight:650}
+#classroom:has(#talk-translation:not(:checked)) #talk-turns p:not([lang]){display:none}
+#talk-turns>button{margin:6px 0 18px}
+@media(max-width:580px){#talk-topics,.talk-options{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#classroom button,#classroom select{font-size:14px;padding-inline:8px}
+#talk-turns>div{padding:10px 12px;margin-right:0}
+#talk-turns>div+div{margin-left:0}
+.talk-options label{font-size:14px}}
+#talk-step div,#talk-step span{display:block;font-weight:400;margin-top:5px;line-height:1.45;color:#40586a}
+#talk-step div{font-weight:600;color:#112e49}
+#classroom:has(#talk-translation:not(:checked)) #talk-step span{display:none}

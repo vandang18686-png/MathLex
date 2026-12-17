@@ -330,10 +330,13 @@
       const studying = location.hash === '#flashcards';
       const challenging = location.hash === '#challenge';
       const formulas = location.hash === '#formulas';
-      const lookingUp = !studying && !challenging && !formulas;
+      const talking = location.hash === '#classroom';
+      byId('classroom').hidden = !talking;
+      byId('talk-link').setAttribute('aria-current',talking?'page':'false');
+      const lookingUp = !talking && !studying && !challenging && !formulas;
       byId('formulas').hidden = !formulas;
       byId('formula-link').setAttribute('aria-current', formulas ? 'page' : 'false');
-      if (formulas) stopPlayback();
+      if (formulas || talking) stopPlayback();
       if (studyView.hidden === studying || glossaryView.hidden === lookingUp) stopPlayback();
       studyView.hidden = !studying;
       glossaryView.hidden = !lookingUp;

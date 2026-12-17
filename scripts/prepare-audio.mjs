@@ -61,3 +61,12 @@ for (const voice of ["us","uk"]) {
   const names = new Set(readdirSync(join(root,"public","formula-audio",voice)));
   for (let id=1;id<=200;id++) if(!names.has(id+".mp3")) throw new Error("Missing "+voice+" "+id);
 }
+
+for(let i=0;i<4;i++){
+ const run=spawnSync("tar",["-xzf",join(root,"audio-packs","talk"+i+".tar.gz"),"-C",join(root,"public")],{encoding:"utf8"});
+ if(run.status!==0)throw new Error(run.stderr);
+}
+for(const v of ["us","uk"]){
+ const clips=new Set(readdirSync(join(root,"public","talk-audio",v)));
+ for(let i=0;i<40;i++)if(!clips.has(i+".mp3"))throw new Error("Missing dialogue "+v+" "+i);
+}
