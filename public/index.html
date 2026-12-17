@@ -11,11 +11,13 @@
   <script defer src="entries.js"></script>
   <script defer src="curriculum.js"></script>
   <script defer src="vectors.js"></script>
-  <script defer src="app.js?v=math4"></script>
+  <script defer src="app.js?v=math5"></script>
   <script defer src="challenge-data.js"></script>
   <script defer src="lesson-questions.js"></script>
   <script defer src="challenge.js?v=math4"></script>
-<link rel="stylesheet" href="math.css?v=math4"></head>
+<link rel="stylesheet" href="math.css?v=math4"><link rel="stylesheet" href="formula.css">
+<script defer src="formula-data.js"></script>
+<script defer src="formula.js"></script></head>
 <body>
   <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4 4"/></symbol>
@@ -39,8 +41,9 @@
       <div class="container"><div class="wordmark"><img src="assets/dang360.svg" alt="">DANG360 <span>Math</span></div>
         <a href="#glossary" id="glossary-link" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#search-icon"/></svg>Tra cứu</a>
         <a href="#flashcards" id="study-link"><svg class="icon" aria-hidden="true"><use href="#study-icon"/></svg>Thẻ ghi nhớ</a>
+        <a href="#formulas" id="formula-link"><span aria-hidden="true" class="sigma">∑</span>Đọc công thức</a>
         <a href="#challenge" id="challenge-link"><svg class="icon" aria-hidden="true"><use href="#challenge-icon"/></svg>Thử thách</a>
-      <button id="saved-link" aria-pressed="false">Đã lưu (<span id="saved-count">0</span>)</button></div></nav><header class="masthead container"><svg class="art" aria-hidden="true" viewBox="0 0 490 327" xmlns="http://www.w3.org/2000/svg">
+      <button id="saved-link" aria-pressed="false">Từ đã lưu (<span id="saved-count">0</span>)</button></div></nav><header class="masthead container"><svg class="art" aria-hidden="true" viewBox="0 0 490 327" xmlns="http://www.w3.org/2000/svg">
 <defs><pattern id="g" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" stroke="#a3fff0" opacity=".14" fill="none"/></pattern><linearGradient id="page"><stop stop-color="#faffff"/><stop offset="1" stop-color="#a8dcd9"/></linearGradient></defs>
 <rect width="490" height="327" fill="url(#g)"/>
 <g transform="rotate(-8 245 180)"><path d="M43 158L210 121 428 162 414 267 226 300 46 248Z" fill="#007869" stroke="#52dec3" stroke-width="4"/>
@@ -289,7 +292,28 @@
       </div>
       <noscript>Bật JavaScript để làm thử thách.</noscript>
     </section>
-  </main>
+  <section id="formulas" class="container" aria-labelledby="formula-title" hidden>
+  <div class="formula-head">
+    <div><p>TOÁN THPT　/　200 CÔNG THỨC</p><h1 id="formula-title">Đọc công thức</h1>
+    <div>Nghe mẫu, đọc theo rồi tự kiểm tra bằng cách chọn công thức đúng.</div></div>
+    <button id="listen-test">Luyện nghe →</button>
+  </div>
+  <div class="formula-tools">
+    <input id="formula-search" type="search" placeholder="Tìm x², vectơ, derivative…" aria-label="Tìm công thức">
+    <select id="formula-topic" aria-label="Chủ đề"><option value="">Tất cả chủ đề</option></select>
+    <select id="formula-speed" aria-label="Tốc độ đọc"><option value="1">Tốc độ 1×</option><option value=".75">Chậm 0,75×</option></select>
+    <button id="formula-stars" aria-pressed="false">☆ Đã lưu (0)</button>
+  </div>
+  <div id="formula-quiz" hidden></div>
+  <p id="formula-error" role="alert"></p>
+  <div id="formula-library">
+    <div class="formula-row"><h2 id="formula-section">Tất cả chủ đề</h2><span id="formula-count" aria-live="polite"></span></div>
+    <div id="formula-grid"></div>
+    <button id="formula-more">Xem thêm</button>
+  </div>
+  <p class="formula-note">Phiên âm tham khảo được tạo tự động. Một số công thức có nhiều cách đọc đúng. Giả sử các biểu thức đều xác định.</p>
+</section>
+</main>
   <footer class="site-footer">
     <p class="container">Hệ thống được phát triển bởi thầy giáo Nguyễn Văn Đăng - THPT Trần Hưng Đạo - Quảng Trị</p>
     <p class="container">Giọng tổng hợp Piper · <a href="https://www.openslr.org/141/">LibriTTS-R</a> (US) và <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_GB/cori/medium/MODEL_CARD">Hi-Fi Multi-Speaker English TTS</a> (UK) · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>

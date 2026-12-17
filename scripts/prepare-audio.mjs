@@ -50,3 +50,14 @@ for (const region of ["us", "uk"]) {
   const tracks = readdirSync(join(output, region)).filter((name) => name.endsWith(".mp3"));
   console.log(`MathLex đã chuẩn bị ${tracks.length} tệp MP3 cho giọng ${region.toUpperCase()}.`);
 }
+
+const readings = readdirSync(join(root,"audio-packs")).filter(name=>/^read-\d+\.tar\.gz$/.test(name));
+if (readings.length !== 20) throw new Error("Thiếu gói đọc công thức");
+for (const name of readings) {
+  const unpack = spawnSync("tar", ["-xzf",join(root,"audio-packs",name),"-C",join(root,"public")],{encoding:"utf8"});
+  if (unpack.status !== 0) throw new Error(name+": "+unpack.stderr);
+}
+for (const voice of ["us","uk"]) {
+  const names = new Set(readdirSync(join(root,"public","formula-audio",voice)));
+  for (let id=1;id<=200;id++) if(!names.has(id+".mp3")) throw new Error("Missing "+voice+" "+id);
+}

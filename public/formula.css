@@ -1,0 +1,48 @@
+.sigma{font:700 20px Georgia}
+#formulas{padding-block:25px 56px;scroll-margin-top:120px}
+.formula-head,.formula-row,.read-controls,.formula-tools{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.formula-head{background:linear-gradient(110deg,#112e49,#164963);color:white;border-radius:21px;padding:32px 4%}
+.formula-head p{font-weight:700;font-size:13px;letter-spacing:1.5px;color:#72e3cc}
+#formula-title{font-size:clamp(30px,4vw,48px);letter-spacing:-.04em;margin:9px 0 14px}
+#formulas button,.formula-tools input,.formula-tools select{border:1px solid var(--rule);border-radius:11px;background:white;color:var(--ink);padding:10px 15px;font:600 15px/1.35 "Segoe UI",sans-serif;min-height:44px;cursor:pointer}
+#formulas button:hover:not(:disabled),#formulas button[aria-pressed=true],#formulas #formula-more,.read-feedback button{background:var(--blue);color:white}
+#formulas #listen-test{background:#72e3cc;border:0;color:#112e49;white-space:nowrap;padding:14px 23px;font-size:17px}
+.formula-tools{margin:22px 0;flex-wrap:wrap}
+.formula-tools input{flex:1;min-width:155px;font-weight:400;cursor:text}
+.formula-tools select{max-width:100%}
+#formula-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin-top:15px}
+#formula-count{white-space:nowrap;color:var(--muted);font-size:14px}
+.reading,#formula-quiz{border:1px solid var(--rule);border-radius:18px;background:white;padding:19px;min-width:0}
+.reading{display:flex;flex-direction:column}
+.reading .formula-row{color:#007869;font-weight:700;font-size:14px}
+#formulas .read-star,#formulas .read-star[aria-pressed=true]{background:transparent;color:#995414;border:none;font-size:24px;padding:0;width:40px}
+.formula-math{min-height:105px;background:#f3f8fb;display:grid;align-items:center;grid-template-columns:minmax(0,1fr);font-size:28px;border-radius:12px;overflow:auto;padding:12px 5px;margin:8px 0 15px;color:#112e49}
+.formula-math math{white-space:nowrap;font-family:"Cambria Math","STIX Two Math",math}
+.reading h3{font-size:20px;line-height:1.32;margin:0 0 6px;overflow-wrap:anywhere}
+.reading p,.formula-note{color:var(--muted);line-height:1.52;margin:0 0 14px}
+.read-controls{margin-top:auto;flex-wrap:wrap;justify-content:center;gap:8px}
+#formulas .read-controls button{flex:1;white-space:nowrap;background:#e2f5ef;color:#006858;border-color:transparent;padding:10px 6px}
+#formulas .read-controls button[aria-pressed=true],#formulas .read-controls button:hover{background:#007869;color:white}
+.reading details{margin-top:15px;padding-top:13px;border-top:1px solid var(--rule)}
+.reading summary{cursor:pointer;font-weight:600;font-size:14px}
+.reading details p{margin:9px 0;overflow-wrap:anywhere;font:16px/1.5 "Segoe UI",sans-serif}
+#formula-more:not([hidden]){display:block;margin:22px auto}
+.formula-note{text-align:center;font-size:13px;margin:22px auto 0}
+#formula-error{color:#a1321f}
+#formula-quiz{max-width:840px;margin:auto;text-align:center}
+#formula-quiz h2{margin:10px auto 18px;font-size:22px}
+#formula-quiz .read-controls{max-width:400px;margin:0 auto 20px}
+.read-choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#formulas .read-choices button{padding:3px;min-width:0}
+.read-choices .formula-math{margin:0}
+#formulas button.right{border:3px solid #007869;background:#daf4e9}
+#formulas button.right:before{content:"✓";color:#007869}
+#formulas button.wrong{border:3px solid #c64734}
+#formulas button:disabled{cursor:default}
+.read-feedback:not(:empty){margin-top:18px}
+.read-feedback button{margin-top:12px}
+@media(max-width:1160px){.mode-nav .container{gap:10px}.mode-nav a{font-size:14px}.mode-nav a .icon,.sigma{display:none}#formula-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:980px){.mode-nav .container{flex-wrap:wrap;padding-top:12px;justify-content:space-between}.wordmark{width:100%}}
+@media(max-width:720px){.mode-nav .container{position:relative;gap:0}.mode-nav a{font-size:clamp(11px,3.2vw,14px);padding-inline:0;white-space:nowrap}#saved-link{position:absolute;top:14px;right:0;font-size:12px;padding:7px}.formula-head{align-items:flex-start;flex-direction:column;padding:22px;line-height:1.4}.formula-head p{font-size:11px}#formulas{padding-top:14px}.formula-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.formula-tools input,#formula-topic{grid-column:1/-1;width:100%}.formula-tools select,#formulas #formula-stars{font-size:14px;padding-inline:6px;min-width:0}#formula-grid,.read-choices{grid-template-columns:1fr}#formula-section{font-size:19px}.reading{padding:14px}.read-choices .formula-math{min-height:68px;font-size:23px}#formula-quiz{padding:12px}.formula-math{font-size:25px}.wordmark{font-size:19px}}
+
+@media(max-width:380px){.mode-nav .wordmark{font-size:16px}.mode-nav .wordmark img{width:30px}.mode-nav #saved-link{font-size:11px;padding:5px}}
