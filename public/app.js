@@ -130,6 +130,10 @@
     byId('result-count').textContent = results.length > shown.length ?
       `Hiển thị ${shown.length} / ${results.length} mục` : `${results.length} mục thuật ngữ`;
     cards.innerHTML = shown.map(card).join('');
+    for (const cardNode of cards.children) {
+      entryVectors(cardNode.dataset.entry, cardNode.querySelector('h3'), cardNode.querySelector('.meaning'),
+        cardNode.querySelector('.example-text'), cardNode.querySelector('.example-translation'));
+    }
     byId('empty').hidden = results.length > 0;
     byId('more-wrap').hidden = results.length <= shown.length;
     byId('empty-title').textContent = 'Không tìm thấy thuật ngữ';
@@ -289,6 +293,7 @@
       byId('study-uk').textContent = current.uk;
       byId('study-example').textContent = current.example;
       byId('study-example-vi').textContent = current.exampleVi || '';
+      entryVectors(current.id, byId('study-term'), byId('study-meaning'), byId('study-example'), byId('study-example-vi'));
       byId('study-term-audio').innerHTML = audioButton(current, 'term');
       byId('study-example-audio').innerHTML = audioButton(current, 'example');
       again.setAttribute('aria-pressed', String(ratings.get(current.id) === 'again'));

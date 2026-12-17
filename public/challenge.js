@@ -69,7 +69,7 @@
     get('progress').value = round.index;
     get('topic').textContent = `Lớp ${item.grade} · Bài ${item.lesson} · ${levelLabels[item.level]} · `;
     get('topic-name').textContent = item.topic;
-    get('question').textContent = item.question;
+    challengeText(get('question'), item.question, item);
     answers.replaceChildren(...item.choices.map((choice, i) => {
       const label = document.createElement('label');
       label.className = 'challenge-option';
@@ -82,11 +82,11 @@
       letter.textContent = letters[i];
       const text = document.createElement('span');
       text.lang = 'en';
-      text.textContent = choice;
+      challengeText(text, choice, item);
       label.append(input, letter, text);
       return label;
     }));
-    hint.textContent = item.hint;
+    challengeText(hint, item.hint, item);
     setHint(false);
     check.disabled = true;
     check.hidden = false;
@@ -187,8 +187,8 @@
     }
     get('progress').value = round.index + 1;
     get('answer-status').textContent = correct ? 'Chính xác' : 'Chưa chính xác';
-    get('correct-answer').textContent = item.options[0];
-    get('explanation').textContent = item.solution;
+    challengeText(get('correct-answer'), item.options[0], item);
+    challengeText(get('explanation'), item.solution, item);
     feedback.hidden = false;
     check.hidden = true;
     next.hidden = false;
@@ -209,11 +209,11 @@
       const row = document.createElement('li');
       const question = document.createElement('p');
       question.lang = 'en';
-      question.textContent = item.question;
+      challengeText(question, item.question, item);
       const answer = document.createElement('p');
-      answer.textContent = `Em chọn ${response}. Đáp án đúng là ${item.options[0]}.`;
+      challengeText(answer, `Em chọn ${response}. Đáp án đúng là ${item.options[0]}.`, item);
       const explanation = document.createElement('p');
-      explanation.textContent = item.solution;
+      challengeText(explanation, item.solution, item);
       row.append(question, answer, explanation);
       return row;
     }));

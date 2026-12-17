@@ -23,3 +23,21 @@ main:has(#search-form[hidden]) .masthead,.index-head{display:none}
 #glossary,#flashcards,#challenge{scroll-margin-top:100vh}
 main:has(#saved-link[aria-pressed=true]) #glossary-link{border-color:transparent;color:var(--muted)}
 main:has(#search-form[hidden]) #saved-link{background:#e2f5ef;color:var(--blue)}
+
+.math-vector {
+  display:inline-block;
+  position:relative;
+  line-height:1.1;
+  padding-top:.32em;
+  min-width:.72em;
+  text-align:center;
+  white-space:nowrap;
+}
+.math-vector::before {
+  content:"";
+  position:absolute;
+  inset:0 0 auto;
+  height:.32em;
+  background:currentColor;
+  clip-path:polygon(0 40%,calc(100% - .16em) 40%,calc(100% - .26em) 9%,calc(100% - .2em) 0,100% 50%,calc(100% - .2em) 100%,calc(100% - .26em) 91%,calc(100% - .16em) 60%,0 60%);
+}
