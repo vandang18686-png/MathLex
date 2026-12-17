@@ -1,0 +1,52 @@
+@media (min-width:801px) and (min-height:540px){
+ main:has(#flashcards:not([hidden])){grid-template-rows:auto minmax(0,1fr)}
+ #flashcards{padding-block:clamp(8px,1.6dvh,18px)}
+ .study-workspace{gap:clamp(16px,2vw,30px)}
+ #study-deck{position:relative}
+ .study-rating{position:absolute;bottom:0;left:50%;transform:translateX(-50%);flex-wrap:nowrap;margin:0;white-space:nowrap}
+ .study-card[aria-expanded=true]{flex-wrap:nowrap;padding-block:5px}
+ .study-card[aria-expanded=true] .study-term{max-width:none;min-width:0}
+ .study-flip-label{flex:none;align-self:center}
+ .study-answer{padding-block:6px}
+ .study-answer-body{margin-block:auto}
+ .study-meaning{font-size:clamp(21px,3.3dvh,30px)}
+ .study-ipa{align-self:stretch}
+ .study-card:not([aria-expanded=true]) .study-term{max-width:100%;font-size:clamp(30px,min(4vw,6dvh),52px)}
+}
+@media (min-width:801px) and (min-height:540px) and (max-height:760px){
+ body:has(#flashcards:not([hidden])) .site-footer{padding-block:4px;font-size:12px;line-height:1.35}
+ main:has(#flashcards:not([hidden])) .mode-nav .container{min-height:58px;padding-block:4px;row-gap:3px}
+ main:has(#flashcards:not([hidden])) .mode-nav #saved-link{top:6px}
+ #flashcards .study-intro{margin-bottom:6px}
+ #flashcards .study-toolbar{padding-top:5px}
+ #flashcards .study-pagination{margin-top:8px}
+ #flashcards .study-answer{padding:4px 18px}
+ #flashcards .study-meaning{font-size:20px;margin-bottom:4px}
+ #flashcards .study-example{padding-top:5px;margin-top:5px}
+ #flashcards .study-example p{line-height:1.32}
+ #flashcards .study-filters{gap:8px}
+ #flashcards .study-filters .grade-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #flashcards .study-filters .grade-tabs button{padding-inline:2px;font-size:12px}
+}
+@media (min-width:801px) and (max-width:1220px) and (min-height:540px) and (max-height:700px){
+ main:has(#flashcards:not([hidden])) .mode-nav .container{display:flex;flex-wrap:nowrap;gap:clamp(10px,1.6vw,19px)}
+ main:has(#flashcards:not([hidden])) .mode-nav #saved-link{position:static;font-size:12px;padding:9px}
+ main:has(#flashcards:not([hidden])) .mode-nav a{border:none;background:none;padding:5px 0;font-size:clamp(12px,1.32vw,14px);border-radius:0;border-bottom:3px solid transparent}
+ main:has(#flashcards:not([hidden])) .mode-nav a[aria-current=page]{border-color:var(--blue)}
+ main:has(#flashcards:not([hidden])) .mode-nav .icon,main:has(#flashcards:not([hidden])) .sigma{display:none}
+ main:has(#flashcards:not([hidden])) .wordmark{font-size:18px;width:auto}
+ main:has(#flashcards:not([hidden])) .wordmark img{width:32px}
+}
+@media (min-width:801px) and (min-height:540px) and (max-height:600px){
+ #flashcards .study-card[aria-expanded=true]{padding:2px 14px}
+ #flashcards .study-intro>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px}
+ #flashcards .study-intro h2{font-size:20px}
+ #flashcards .study-card[aria-expanded=true] .study-term{font-size:19px}
+ #flashcards .study-toolbar .audio-button,#flashcards .study-example .audio-button{width:36px;height:36px}
+ #flashcards .study-toolbar{padding:3px 14px 0}
+ #flashcards .study-example .example-text{font-size:16px}
+ #flashcards .study-answer-body{padding-block:1px}
+ #flashcards .study-answer{padding-inline:14px}
+ #flashcards .study-button{min-height:38px}
+ #flashcards .study-ipa{gap:3px 10px}
+}
