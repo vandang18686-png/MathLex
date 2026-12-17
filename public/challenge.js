@@ -219,6 +219,9 @@
     }));
     get('review').hidden = !missed.length;
     get('review').open = false;
+    get('retry').hidden = !missed.length;
+    get('retry').textContent = 'Làm lại ' + missed.length + ' câu sai';
+    get('restart').classList.toggle('challenge-primary', !missed.length);
     show(summary);
     get('summary-title').focus();
   }
@@ -261,6 +264,10 @@
   }
 
   get('cancel').addEventListener('click', configure);
+  get('retry').addEventListener('click', () => {
+    const missed = round.results.filter(r => !r.correct).map(r => r.item);
+    startRound(missed, missed.length);
+  });
   get('restart').addEventListener('click', configure);
   window.addEventListener('hashchange', syncClock);
   document.addEventListener('visibilitychange', syncClock);

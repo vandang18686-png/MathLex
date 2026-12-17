@@ -14,10 +14,10 @@
   <script defer src="app.js?v=math5"></script>
   <script defer src="challenge-data.js"></script>
   <script defer src="lesson-questions.js"></script>
-  <script defer src="challenge.js?v=math4"></script>
-<link rel="stylesheet" href="math.css?v=math4"><link rel="stylesheet" href="formula.css">
+  <script defer src="challenge.js?v=8"></script>
+<link rel="stylesheet" href="math.css?v=math4"><link rel="stylesheet" href="formula.css?v=8">
 <script defer src="formula-data.js"></script>
-<script defer src="formula.js"></script></head>
+<script defer src="formula.js?v=8"></script></head>
 <body>
   <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4 4"/></symbol>
@@ -211,7 +211,7 @@
     <section class="container challenge" id="challenge" aria-labelledby="challenge-title" hidden>
       <div class="challenge-heading">
         <h2 id="challenge-title">Thử thách Toán bằng tiếng Anh</h2>
-        <p>Đọc đề tiếng Anh, chọn đáp án và xem cách giải.</p>
+        <p>Đọc đề tiếng Anh, xem lời giải và làm lại các câu sai sau mỗi lượt.</p>
       </div>
       <form class="challenge-sheet challenge-setup" id="challenge-setup">
         <div class="challenge-setting">
@@ -288,14 +288,15 @@
           <summary>Xem lại các câu chưa đúng</summary>
           <ol id="challenge-review-list"></ol>
         </details>
-        <button id="challenge-restart" class="study-button challenge-primary" type="button">Thử lượt mới</button>
+        <button id="challenge-retry" hidden class="study-button challenge-primary" type="button">Làm lại câu sai</button>
+        <button id="challenge-restart" class="study-button" type="button">Thử lượt mới</button>
       </div>
       <noscript>Bật JavaScript để làm thử thách.</noscript>
     </section>
   <section id="formulas" class="container" aria-labelledby="formula-title" hidden>
   <div class="formula-head">
     <div><p>TOÁN THPT　/　200 CÔNG THỨC</p><h1 id="formula-title">Đọc công thức</h1>
-    <div>Nghe mẫu, đọc theo rồi tự kiểm tra bằng cách chọn công thức đúng.</div></div>
+    <div>Nghe mẫu và chọn công thức đúng. Cuối lượt, em có thể nghe và luyện lại riêng các câu sai.</div></div>
     <button id="listen-test">Luyện nghe →</button>
   </div>
   <div class="formula-tools">
