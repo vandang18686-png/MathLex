@@ -32,13 +32,13 @@ npx vercel --prod
 ## Nội dung
 
 - `public/entries.js` chứa dữ liệu thuật ngữ, phiên âm, ví dụ và đường dẫn MP3.
-- `audio-packs/` chứa 2.576 bản đọc. Khi cập nhật từ hoặc câu tiếng Anh, đặt MP3 tương ứng trong `public/audio-v2/us/` và `public/audio-v2/uk/` để bản mới được ưu tiên.
+- Các gói math-*.tar.gz trong audio-packs/ ghi đè bản cũ khi triển khai. Cập nhật tệp trong gói tương ứng khi sửa lời đọc. Bản math3 thay 1.288 bản Mỹ và 5 bản Anh, có chỉnh sửa nhịp và âm đầu.
 - Danh sách từ đánh dấu lưu trong trình duyệt thiết bị đang dùng.
 - Tệp giấy phép phông chữ nằm trong `public/assets/`.
 
 ## Nguồn giọng đọc
 
 - **UK** — [Piper Cori](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_GB/cori/medium/MODEL_CARD), sử dụng dữ liệu Hi-Fi Multi-Speaker English TTS Dataset của NVIDIA Corporation theo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-- **US** — [Piper LJSpeech](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/ljspeech/high/MODEL_CARD), sử dụng dữ liệu [LJ Speech](https://keithito.com/LJ-Speech-Dataset/) thuộc phạm vi công cộng.
+- **US** — [Piper LibriTTS-R, speaker 0](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/libritts_r/medium/MODEL_CARD), dữ liệu [LibriTTS-R](https://www.openslr.org/141/) theo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Gói cũ giữ lại bản LJSpeech để có thể khôi phục.
 
 Các tệp trên trang được tổng hợp từ lời đọc đã hiệu chỉnh cho thuật ngữ và ký hiệu Toán, sau đó mã hóa thành MP3.

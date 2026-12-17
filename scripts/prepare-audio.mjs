@@ -10,6 +10,10 @@ const packs = readdirSync(new URL("../audio-packs/", import.meta.url))
   .filter((name) => /^voices-\d+\.tar\.gz$/.test(name))
   .sort();
 
+const updates = readdirSync(new URL("../audio-packs/", import.meta.url))
+  .filter((name) => /^math-\d+\.tar\.gz$/.test(name)).sort();
+if (updates.length !== 28) throw new Error("Thiếu gói phát âm DANG360 Math.");
+
 if (!packs.length) throw new Error("Không tìm thấy gói âm thanh MathLex.");
 
 mkdirSync(output, { recursive: true });
@@ -20,6 +24,11 @@ try {
     if (result.error || result.status !== 0) {
       throw new Error(`Không thể giải nén ${pack}: ${result.error?.message ?? result.stderr}`);
     }
+  }
+  // Versioned updates override legacy files, including tracks already in public.
+  for (const pack of updates) {
+    const result = spawnSync("tar", ["-xzf", `audio-packs/${pack}`, "-C", output], { cwd: root, encoding: "utf8" });
+    if (result.error || result.status !== 0) throw new Error(`Không thể giải nén ${pack}`);
   }
   for (const region of ["us", "uk"]) {
     const source = join(staged, region);

@@ -171,7 +171,7 @@
     player.pause();
     active = key;
     const track = field === 'term' ? entry.termAudio : entry.exampleAudio;
-    player.src = `audio-v2/${voice.value}/${track.slice(track.lastIndexOf('/')+1)}`;
+    player.src = `audio-v2/${voice.value}/${track.slice(track.lastIndexOf('/')+1)}?v=math3`;
     updateAudioButtons();
     player.play().catch((error) => {
       if (active !== key || error.name === 'AbortError') return;
