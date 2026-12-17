@@ -5,7 +5,7 @@
   const lessonFilter = byId('lesson');
   const search = byId('query');
   const gradeButtons = [...document.querySelectorAll('[data-grade]')];
-  const player = byId('player');
+  const player = mathSound.player();
   const audioStatus = byId('audio-status');
   const voice = byId('voice');
   const studyVoice = byId('study-voice');
@@ -73,6 +73,15 @@
     return `${field === 'term' ? 'Nghe thuật ngữ' : 'Nghe ví dụ'} · ${accent}`;
   }
 
+  function path(entry,field) {
+    const track=field==='term'?entry.termAudio:entry.exampleAudio;
+    return 'audio-v2/'+voice.value+'/'+track.split('/').pop()+'?v=math3';
+  }
+  const warmCards=mathSound.visible(cards,'[data-audio]',b=>[path(lookup.get(b.dataset.id),b.dataset.audio)]);
+  let nearby=[];
+  function warmStudy(){
+    if(location.hash==='#flashcards')mathSound.warm(nearby.flatMap(e=>[path(e,'term'),path(e,'example')]));
+  }
   function audioButton(entry, field) {
     const key = `${entry.id}-${field}`;
     const isPlaying = active === key;
@@ -153,9 +162,10 @@
       const entry = lookup.get(button.dataset.id);
       const field = button.dataset.audio;
       const playing = active === `${entry.id}-${field}`;
+      button.title = audioTitle(field);
+      if(button.getAttribute('aria-pressed')===String(playing))continue;
       button.setAttribute('aria-pressed', String(playing));
       button.setAttribute('aria-label', `${playing ? 'Dừng phát' : 'Nghe'} ${field === 'term' ? 'thuật ngữ' : 'ví dụ của'} ${entry.term}`);
-      button.title = audioTitle(field);
       button.innerHTML = icon(playing ? 'pause' : 'speaker');
     }
   }
@@ -174,10 +184,9 @@
     }
     player.pause();
     active = key;
-    const track = field === 'term' ? entry.termAudio : entry.exampleAudio;
-    player.src = `audio-v2/${voice.value}/${track.slice(track.lastIndexOf('/')+1)}?v=math3`;
+    player.src = path(entry,field);
     updateAudioButtons();
-    player.play().catch((error) => {
+    player.play((location.hash==='#flashcards'?byId('flashcards'):cards).querySelector('[data-id="'+entry.id+'"][data-audio="'+field+'"][aria-pressed=true]:not([hidden])')).catch((error) => {
       if (active !== key || error.name === 'AbortError') return;
       audioDone();
       showFeedback('Âm thanh chưa tải được. Hãy thử phát lại.');
@@ -277,6 +286,8 @@
       const deck = reviewOnly ? scope.filter(({ id }) => ratings.get(id) !== 'known') : scope;
       position = Math.max(0, Math.min(position, deck.length - 1));
       current = deck[position];
+      nearby=deck.slice(position,position+3);
+      warmStudy();
       byId('study-progress').textContent = `Đã nhớ ${knownCount} / ${scope.length} thuật ngữ`;
       review.setAttribute('aria-pressed', String(reviewOnly));
       byId('study-deck').hidden = !current;
@@ -434,6 +445,7 @@
   function changeVoice(value) {
     voice.value = value;
     studyVoice.value = value;
+    warmStudy();warmCards();
     player.pause();
     audioDone();
     try { localStorage.setItem('mathlex-voice', value); }
@@ -442,7 +454,7 @@
 
   voice.addEventListener('change', () => changeVoice(voice.value));
   studyVoice.addEventListener('change', () => changeVoice(studyVoice.value));
-  player.addEventListener('ended', audioDone);
+  player.onended=audioDone;
   byId('total-count').textContent = String(entries.length);
   byId('lesson-count').textContent = String(lessons.length);
   populateLessons();

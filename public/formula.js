@@ -2,7 +2,7 @@
   const $ = id => document.getElementById(id);
   const data = window.formulaData;
   const grid = $('formula-grid'), quiz = $('formula-quiz'), search = $('formula-search'), topic = $('formula-topic');
-  const player = new Audio();
+  const player = mathSound.player();
   const norm = s => s.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replaceAll('đ','d').replace(/[{}^\\\s]/g,'');
   const aliases = {sqrt:'√',infty:'∞',pi:'π',int:'∫',sum:'∑',times:'×',div:'÷',ne:'≠',geq:'≥',leq:'≤',theta:'θ',alpha:'α',beta:'β',overrightarrow:'vector',vec:'vector',cup:'∪',cap:'∩',in:'∈',parallel:'∥',perp:'⊥',mid:'|',to:'→'};
   for(const r of data){
@@ -41,7 +41,7 @@
     if(!resume)player.src='formula-audio/'+v+'/'+r.id+'.mp3';
     player.playbackRate=Number($('formula-speed').value);
     active=b;indicate(b,true);
-    player.play().catch(err=>{
+    player.play(b).catch(err=>{
       if(err.name!=='AbortError'&&active===b){ stop();$('formula-error').textContent='Chưa phát được âm thanh. Hãy kiểm tra kết nối và thử lại.'; }
     });
   }
@@ -56,8 +56,11 @@
     $('formula-stars').textContent=(onlyStars?'★':'☆')+' Công thức ('+stars.size+')';
     $('formula-stars').setAttribute('aria-pressed',String(onlyStars));
   }
+  const path=(r,v)=>'formula-audio/'+v+'/'+r.id+'.mp3';
+  mathSound.visible($('formulas'),'.reading',el=>['us','uk'].map(v=>path(el.dataset,v)));
   function card(r){
     const el=node('article','','reading');
+    el.dataset.id=r.id;
     const head=node('div','','formula-row');
     const star=button('',()=>{
       if(stars.has(r.id))stars.delete(r.id);else stars.add(r.id);
@@ -138,6 +141,7 @@
       return;
     }
     const correct=items[i];
+    mathSound.warm([path(correct,voice),path(correct,voice==='us'?'uk':'us'),...items.slice(i+1,i+3).map(r=>path(r,voice))]);
     const alternatives=shuffle(data.filter(r=>r.topic===correct.topic&&r.id!==correct.id)).slice(0,3);
     quiz.append(node('h2','Câu '+(i+1)+' / '+items.length+' · Nghe và chọn công thức'));
     const listen=node('div','','read-controls');

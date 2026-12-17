@@ -143,7 +143,7 @@ const rows=[
 ];
 const $=id=>document.getElementById('talk-'+id);
 const topics=[...new Set(rows.map(r=>r[0]))];
-const player=new Audio();
+const player=mathSound.player();
 let index=0,active=null,paused=null;
 function stop(){
  player.pause();
@@ -157,11 +157,15 @@ function play(n,b){
  if(!resume)player.src='talk-audio/'+$('voice').value+'/'+n+'.mp3';
  player.playbackRate=+$('speed').value;
  active=b;b.textContent='❚❚ Tạm dừng';b.setAttribute('aria-pressed','true');
- player.play().catch(e=>{if(active===b&&e.name!=='AbortError'){stop();$('error').textContent='Chưa phát được âm thanh. Em thử lại nhé.'}});
+ player.play(b).catch(e=>{if(active===b&&e.name!=='AbortError'){stop();$('error').textContent='Chưa phát được âm thanh. Em thử lại nhé.'}});
 }
 player.onended=stop;
 function el(tag,text){const e=document.createElement(tag);e.textContent=text;return e}
+function warm(){
+ if(location.hash==='#classroom')mathSound.warm([0,1,2,3].map(k=>index*2+k).filter(n=>n<rows.length*2).map(n=>'talk-audio/'+$('voice').value+'/'+n+'.mp3'));
+}
 function show(){
+ warm();
  stop();$('error').textContent='';
  const row=rows[index],group=topics.indexOf(row[0]),step=index%5;
  [...$('topics').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===group)));
@@ -192,8 +196,8 @@ topics.forEach(t=>{const b=el('button',t);b.onclick=()=>{index=rows.findIndex(r=
 $('prev').onclick=()=>{if(index>0){index--;show()}};
 $('next').onclick=()=>{index=(index+1)%rows.length;show()};
 $('practice').onchange=show;
-$('voice').onchange=stop;
+$('voice').onchange=()=>{stop();warm()};
 $('speed').onchange=()=>player.playbackRate=+$('speed').value;
-window.addEventListener('hashchange',()=>{stop();if(location.hash==='#classroom')window.scrollTo(0,0)});
+window.addEventListener('hashchange',()=>{stop();warm();if(location.hash==='#classroom')window.scrollTo(0,0)});
 show();
 })();
