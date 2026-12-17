@@ -62,7 +62,7 @@
     const star=button('',()=>{
       if(stars.has(r.id))stars.delete(r.id);else stars.add(r.id);
       try{localStorage.setItem('formula-stars-v1',JSON.stringify([...stars]))}catch{}
-      paint();updateStars();if(onlyStars)render();
+      paint();updateStars();if(onlyStars&&!round)render();
     },'read-star');
     function paint(){
       const saved=stars.has(r.id);star.textContent=saved?'★':'☆';
@@ -104,8 +104,9 @@
     for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]]}
     return copy;
   }
-  function begin(){
-    stop();round={items:shuffle(selection).slice(0,5),i:0,score:0};
+  function begin(){startRound(selection)}
+  function startRound(pool){
+    stop();round={items:shuffle(pool).slice(0,5),i:0,score:0,missed:[]};
     $('formula-library').hidden=true;quiz.hidden=false;$('listen-test').textContent='Về danh sách';
     ask();
   }
@@ -113,7 +114,28 @@
     stop();quiz.replaceChildren();
     const {i,items,score}=round;
     if(i===items.length){
-      quiz.append(node('h2','Bạn trả lời đúng '+score+'/'+items.length+' câu'),button('Luyện lại',begin),button('Về danh sách',render));return;
+      const missed=round.missed;
+      const title=node('h2','Bạn trả lời đúng '+score+'/'+items.length+' câu');
+      title.tabIndex=-1;
+      const actions=node('div','','review-actions');
+      if(missed.length)actions.append(button('Luyện lại '+missed.length+' câu sai',()=>startRound(missed.map(m=>m.correct))));
+      actions.append(button('Lượt mới',begin),button('Về danh sách',render));
+      quiz.append(title,actions);
+      if(missed.length){
+        const list=node('div','','review-list');
+        for(const {number,correct,chosen} of missed){
+          const el=card(correct);
+          const note=node('details','','review-choice');
+          note.append(node('summary','Xem đáp án bạn đã chọn'),notation(chosen),node('p',chosen.en+' — '+chosen.vi));
+          el.prepend(node('strong','Câu '+number+' · Công thức đúng'));
+          el.append(note);
+          list.append(el);
+        }
+        quiz.append(list);
+      }
+      title.focus({preventScroll:true});
+      quiz.scrollIntoView({block:'start'});
+      return;
     }
     const correct=items[i];
     const alternatives=shuffle(data.filter(r=>r.topic===correct.topic&&r.id!==correct.id)).slice(0,3);
@@ -131,7 +153,10 @@
         for(const choice of choices.children){
           choice.disabled=true;if(+choice.dataset.id===correct.id)choice.classList.add('right');
         }
-        if(r===correct)round.score++;else b.classList.add('wrong');
+        if(r===correct)round.score++;else {
+          b.classList.add('wrong');
+          round.missed.push({number:i+1,correct,chosen:r});
+        }
         feedback.append(node('strong',r===correct?'Chính xác!':'Đáp án đúng được đánh dấu ✓'),notation(correct),node('p',correct.en+' — '+correct.vi),button(i+1===items.length?'Xem kết quả':'Câu tiếp theo →',()=>{round.i++;ask()}));
         feedback.scrollIntoView({block:'nearest'});
       });
