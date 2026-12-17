@@ -1,0 +1,60 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DANG360 Math · Bản thiết kế</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#112e49;font:16px/1.5 "Segoe UI",Arial,sans-serif;background:#f6f8f9}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer;background:none;border:none;font-weight:600}button:hover,button.on{color:#007869}button:focus-visible,input:focus-visible{outline:3px solid #ff984f}header{background:white;border-bottom:1px solid #dde6e9}main,nav,footer{width:min(1120px,92%);margin:auto}nav,.row,.logo,.tabs,.tools{display:flex;align-items:center;gap:16px}nav,.row{justify-content:space-between}nav{min-height:80px}.logo{font:800 23px Arial;letter-spacing:-1px;gap:9px;white-space:nowrap}.logo span{color:#007869;font-weight:500}.logo svg{width:44px}.tabs button{padding:25px 6px;border-bottom:3px solid transparent}.tabs .on{border-color:#007869}.kit,.tag{background:#e2f5ef;color:#006b60;padding:10px 16px;border-radius:10px}.hero{margin:26px 0 30px;position:relative;background:#112e49;color:white;border-radius:24px;overflow:hidden;padding:43px 4.5%}.art{position:absolute;height:100%;width:46%;right:0;top:0}.copy{position:relative;width:54%}small{font-weight:700;letter-spacing:1.6px;font-size:12px;color:#007869}.hero small{color:#72e3cc}h1{font-size:clamp(32px,3.65vw,48px);line-height:1.16;letter-spacing:-1.7px;margin:12px 0 24px}.search{background:white;border-radius:13px;display:flex;padding:6px;align-items:center}.search input{min-width:0;flex:1;border:none;padding:10px;background:white;color:#112e49}.primary{background:#007869;color:white!important;padding:12px 19px;border-radius:9px}.primary:hover{background:#00594e}.hint{font-size:14px;color:#ccdae6;margin-top:14px}.hint button{color:white;text-decoration:underline;text-underline-offset:4px}h2{font-size:26px;letter-spacing:-.7px;margin:0}select,.tools button,.sound{background:white;border:1px solid #d7e2e6;padding:9px 12px;border-radius:10px;font-size:14px}.tools{gap:8px}.tools .on,.sound{background:#e2f5ef;color:#007869;border-color:transparent}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-top:18px}article,.panel{background:white;border:1px solid #dfe7ea;border-radius:17px;padding:22px}.tag{padding:4px 9px;font-size:13px}.save{font-size:23px;color:#647987}.save.on{color:#ce630f}h3{font-size:25px;margin:14px 0 0;letter-spacing:-.5px}i,footer,.muted{color:#54697a;font-size:14px}article b{display:block;margin:7px 0;color:#007869;font-size:18px}details{border-top:1px solid #e3eaee;margin-top:16px;padding-top:12px}summary{cursor:pointer;font-weight:600;font-size:14px}.panel{margin:24px auto;max-width:740px;text-align:center;padding:35px}.panel button{margin:6px}.panel h2{margin:20px 0}.sw{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}.sw div{flex:1;min-width:110px;padding:38px 6px 12px;border-radius:12px;font-weight:bold}footer{padding:26px 0;text-align:center}.big{justify-content:center;font-size:34px;padding:25px 0}.big svg{width:66px}
+@media(max-width:880px){nav{flex-wrap:wrap;padding-top:14px;gap:7px}.tabs{order:3;width:100%;justify-content:space-between;gap:0}.tabs button{padding:13px 2px;font-size:14px}.grid{grid-template-columns:1fr 1fr}.copy{width:61%}.art{right:-9%}.row.filters{flex-wrap:wrap}.tools{flex-wrap:wrap}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.hero{padding:24px 17px;margin:16px 0 22px}.art{width:30%;height:110px;top:2px;right:-12px}.copy{width:100%}h1{width:77%;font-size:clamp(22px,6.7vw,29px);margin-top:10px}.hero small{font-size:10px;letter-spacing:1px}.logo{font-size:19px}.kit,.primary,.tools button,select{font-size:13px;padding:10px}.search input{font-size:14px;padding:7px}.hint,.hint button{font-size:12px}.panel{padding:18px}.big{font-size:26px}.tools{gap:5px}}
+</style>
+<header><nav><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="17" fill="#112e49"/><path d="M16 13H30A19 19 0 1 1 30 51H16V22" fill="none" stroke="white" stroke-width="7"/><path d="M5 40Q28 40 48 12" stroke="#52dec3" stroke-width="6" fill="none"/><circle cx="49" cy="11" r="6" fill="#ff984f"/></svg>
+<b>DANG360 <span>Math</span></b></div><div class="tabs" id="tabs"></div><button class="kit" onclick="mode(4)">Bộ nhận diện</button></nav></header>
+<main><section class="hero" id="hero">
+<svg class="art" viewBox="0 0 490 327" xmlns="http://www.w3.org/2000/svg">
+<defs><pattern id="g" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" stroke="#a3fff0" opacity=".14" fill="none"/></pattern><linearGradient id="page"><stop stop-color="#faffff"/><stop offset="1" stop-color="#a8dcd9"/></linearGradient></defs>
+<rect width="490" height="327" fill="url(#g)"/>
+<g transform="rotate(-8 245 180)"><path d="M43 158L210 121 428 162 414 267 226 300 46 248Z" fill="#007869" stroke="#52dec3" stroke-width="4"/>
+<path d="M53 150L227 206 418 153V255L225 289 53 238Z" fill="#8cbfbf"/>
+<path d="M53 150Q158 122 228 183L225 281Q157 224 53 230Z" fill="url(#page)"/>
+<path d="M228 183Q311 123 418 153V246Q303 224 225 281Z" fill="#effffc"/>
+<path d="M78 172Q143 160 198 192M78 188Q143 176 198 208M78 204Q143 192 160 215M264 218Q313 191 393 199M264 234Q313 207 393 215" fill="none" stroke="#99c9cb" stroke-width="4"/>
+<path d="M306 240L337 234V289L321 279 305 296Z" fill="#ff984f"/></g>
+<g fill="none" stroke="#52dec3" stroke-width="3"><path d="M105 134H399l-10 -6m10 6-10 6M235 211V22l-6 10m6-10 6 10"/><path d="M139 43Q235 309 331 43" stroke="#ff984f" stroke-width="7" stroke-linecap="round"/><circle cx="291" cy="131" r="7" fill="#ff984f" stroke="white"/></g>
+<g fill="white" font-family="Georgia" font-style="italic" font-size="22"><text x="405" y="120">x</text><text x="211" y="32">y</text><text x="351" y="65">f(x)</text><text x="55" y="94" fill="#52dec3" font-size="40">∑</text></g></svg>
+<div class="copy"><small>TOÁN THPT　 /　 LỚP 10 – 12</small><h1>Thuật ngữ Toán<br> <span style="color:#72e3cc">Anh – Việt</span></h1>
+<form class="search" onsubmit="event.preventDefault();results.scrollIntoView({behavior:'smooth'})"><input id="query" aria-label="Tìm thuật ngữ" placeholder="Nhập từ tiếng Anh hoặc Việt" oninput="render()"><button class="primary">Tra cứu →</button></form>
+<div class="hint">Thử tìm <button onclick="findTerm('đạo hàm')">đạo hàm</button><button onclick="findTerm('vector')">vector</button><button onclick="findTerm('median')">median</button></div></div></section>
+<div id="results"></div></main><footer>DANG360 Math · Nguyễn Văn Đăng · THPT Trần Hưng Đạo, Quảng Trị<br>Bản xem thử với 9 thuật ngữ mẫu</footer>
+<script>
+const data=[
+[11,'Derivative','Đạo hàm','dɪˈrɪvətɪv','The derivative of x² is 2x.','Đạo hàm của x² là 2x.'],
+[10,'Vector','Vectơ','ˈvektə','A vector has magnitude and direction.','Vectơ có độ dài và hướng.'],
+[12,'Asymptote','Đường tiệm cận','ˈæsɪmtəʊt','The graph of y = 1/x has a vertical asymptote at x = 0.','Đồ thị y = 1/x có tiệm cận đứng x = 0.'],
+[10,'Median','Trung vị','ˈmiːdiən','The median of 2, 5 and 9 is 5.','Trung vị của 2, 5 và 9 là 5.'],
+[11,'Limit','Giới hạn','ˈlɪmɪt','The limit of 1/n as n tends to infinity is zero.','Giới hạn của 1/n khi n tiến tới vô cùng là 0.'],
+[12,'Integral','Tích phân','ˈɪntɪɡrəl','Evaluate the definite integral.','Hãy tính tích phân xác định.'],
+[10,'Subset','Tập con','ˈsʌbset','Every set is a subset of itself.','Mọi tập hợp đều là tập con của chính nó.'],
+[11,'Sequence','Dãy số','ˈsiːkwəns','Find the first term of the sequence.','Tìm số hạng đầu của dãy số.'],
+[12,'Sphere','Mặt cầu','sfɪə','The sphere has a radius of 3 cm.','Mặt cầu có bán kính 3 cm.']]
+let m=0,g=0,k=0,flip=false,answer=-1,saved=new Set(),names=['Tra cứu','Thẻ ghi nhớ','Thử thách','Đã lưu']
+function mode(n){m=n;flip=false;answer=-1;render()}
+function findTerm(v){query.value=v;g=0;mode(0)}
+function sound(j,b){if(!window.speechSynthesis){b.textContent='Thiếu giọng đọc';return}let u=new SpeechSynthesisUtterance(data[j][1]);u.lang='en-GB';u.onerror=()=>b.textContent='Chưa có giọng đọc';speechSynthesis.cancel();speechSynthesis.speak(u)}
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('đ','d').trim()}
+function next(){k=(k+1)%9;mode(m)}
+function render(){
+tabs.innerHTML=names.map((x,i)=>'<button class="'+(m==i?'on':'')+'" onclick="mode('+i+')">'+x+(i==3?' ('+saved.size+')':'')+'</button>').join('')
+hero.hidden=m!=0
+let a=data[k],html=''
+if(m==4){results.innerHTML='<section class="panel"><small>BỘ NHẬN DIỆN THƯƠNG HIỆU</small><div class="logo big">'+document.querySelector('.logo').innerHTML+'</div><h2>Học Toán bằng tiếng Anh</h2><p>Chữ D kết hợp với đường cong đi lên. Điểm màu cam đánh dấu một tọa độ trên hành trình học tập.</p><div class="sw">'+['#112E49','#007869','#52DEC3','#FF984F'].map((c,i)=>'<div style="background:'+c+';color:'+(i<2?'white':'#112e49')+'">'+c+'</div>').join('')+'</div><p>Segoe UI · Aa Ăă Ââ Đđ Ơơ Ưư · 0123456789</p><p class="muted">Xanh đậm cho tiêu đề · Xanh ngọc cho thao tác · Cam cho điểm nhấn</p><button class="primary" onclick="mode(0)">Về trang tra cứu</button></section>';return}
+if(m==1||m==2){
+html='<section class="panel"><small>'+names[m].toUpperCase()+'　'+(k+1)+' / 9</small>'
+if(m==1)html+='<h2>'+a[1]+'</h2>'+(flip?'<b>'+a[2]+'</b><p>'+a[4]+'<br>'+a[5]+'</p>':'')+'<button class="kit" onclick="flip=!flip;render()">Lật thẻ</button>'
+else{let correct=(k*2+1)%3;html+='<h2>Điền thuật ngữ còn thiếu</h2><p>'+a[4].replace(new RegExp(a[1],'i'),'______')+'</p>';for(let i=0;i<3;i++)html+='<button class="kit" onclick="answer='+i+';render()">'+data[(k+(i-correct+3)%3)%9][1]+'</button>';if(answer>=0)html+='<p aria-live="polite">'+(answer==correct?'Chính xác! '+a[5]:'Thử lại nhé. Gợi ý — '+a[2])+'</p>'}
+results.innerHTML=html+'<button class="primary" onclick="next()">'+(k==8?'Học lại':'Tiếp theo →')+'</button></section>';return}
+let cards=''
+data.forEach(([l,e,v,ipa,en,vi],j)=>{
+if(m==3?!saved.has(j):(g&&l!=g)||!norm(e+' '+v).includes(norm(query.value)))return
+cards+='<article><div class="row"><span class="tag">Lớp '+l+'</span><button aria-label="Lưu '+e+'" class="save '+(saved.has(j)?'on':'')+'" onclick="saved.has('+j+')?saved.delete('+j+'):saved.add('+j+');render()">'+(saved.has(j)?'★':'☆')+'</button></div><div class="row"><h3>'+e+'</h3><button class="sound" aria-label="Nghe '+e+'" onclick="sound('+j+',this)">▷ Nghe</button></div><i>UK /'+ipa+'/</i><b>'+v+'</b><details><summary>Xem ví dụ</summary>'+en+'<br><span class="muted">'+vi+'</span></details></article>'})
+results.innerHTML='<div class="row filters"><h2>'+(m==3?'Thuật ngữ đã lưu':query.value?'Kết quả tra cứu':'Khám phá thuật ngữ')+'</h2><div class="tools">'+(m==3?'':[0,10,11,12].map(n=>'<button class="'+(g==n?'on':'')+'" onclick="g='+n+';render()">'+(n?'Lớp '+n:'Tất cả')+'</button>').join(''))+'</div></div>'+(cards?'<div class="grid">'+cards+'</div>':'<p>'+(m==3?'Bấm ☆ trên thẻ để lưu từ.':'Chưa có từ phù hợp trong dữ liệu mẫu.')+'</p><button class="kit" onclick="findTerm(\'\')">Xem tất cả</button>')}
+render()
+</script></html>
+
+
