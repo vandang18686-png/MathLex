@@ -17,7 +17,7 @@
   <script defer src="challenge.js?v=8"></script>
 <link rel="stylesheet" href="math.css?v=math4"><link rel="stylesheet" href="formula.css?v=8">
 <script defer src="formula-data.js"></script>
-<script defer src="formula.js?v=13"></script><link rel="stylesheet" href="talk.css?v=12"><script defer src="talk.js?v=13"></script><link rel="stylesheet" href="study-fit.css?v=10"><style>button[aria-busy=true]{cursor:progress}button[aria-busy=true]::after{content:"";display:inline-block;width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:soundSpin .7s linear infinite}@keyframes soundSpin{to{transform:rotate(360deg)}}</style></head>
+<script defer src="formula.js?v=13"></script><link rel="stylesheet" href="talk.css?v=12"><script defer src="talk.js?v=13"></script><link rel="stylesheet" href="study-fit.css?v=10"><style>button[aria-busy=true]{cursor:progress}button[aria-busy=true]::after{content:"";display:inline-block;width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:soundSpin .7s linear infinite}@keyframes soundSpin{to{transform:rotate(360deg)}}</style><link rel="stylesheet" href="teaching.css?v=14"><script defer src="teaching-data.js?v=14"></script><script defer src="teaching.js?v=14"></script></head>
 <body>
   <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4 4"/></symbol>
@@ -316,7 +316,20 @@
   <p class="formula-note">Phiên âm tham khảo được tạo tự động. Một số công thức có nhiều cách đọc đúng. Giả sử các biểu thức đều xác định.</p>
 </section>
 <section id="classroom" class="container" hidden aria-labelledby="talk-title">
- <div class="formula-head"><div><p>200 HỘI THOẠI　 /　 TOÁN 10 · 11 · 12</p><h1 id="talk-title">Giao tiếp toán học</h1><div>Nghe câu hỏi, tự trả lời rồi đối chiếu với câu mẫu.</div></div></div>
+ <div class="formula-head"><div><p id="tc-kicker">200 HỘI THOẠI　 /　 TOÁN 10 · 11 · 12</p><h1 id="talk-title">Giao tiếp toán học</h1><div id="tc-intro">Nghe câu hỏi, tự trả lời rồi đối chiếu với câu mẫu.</div></div></div>
+ <div id="tc-switch" role="group" aria-label="Nội dung giao tiếp"><button id="dialogue-mode" aria-pressed="true">Hội thoại</button><button id="teach-mode" aria-pressed="false">Ngôn ngữ giảng dạy</button></div>
+ <div id="teaching" hidden>
+ <div class="tc-filters"><select id="tc-group" aria-label="Tình huống"><option value="">Tất cả tình huống</option></select>
+ <input type="search" id="tc-query" placeholder="Tìm câu Anh – Việt…" aria-label="Tìm câu Anh – Việt">
+ <button id="tc-saved" aria-pressed="false">★ Đã lưu</button><button id="tc-reset">Đặt lại</button></div>
+ <div class="tc-filters"><select id="tc-accent" aria-label="Giọng đọc mẫu câu"><option value="us">Anh–Mỹ</option><option value="uk">Anh–Anh</option></select>
+ <select id="tc-rate" aria-label="Tốc độ mẫu câu"><option value="1">Tốc độ 1×</option><option value=".8">Chậm 0,8×</option></select>
+ <label><input type="checkbox" id="tc-vi" checked> Tiếng Việt</label></div>
+ <div id="tc-page"><button id="tc-prev">← Trước</button><span id="tc-info" role="status"></span><button id="tc-next">Tiếp →</button></div>
+ <div id="tc-error" role="alert"></div><div id="tc-list"></div>
+ <p class="formula-note">Giọng đọc tổng hợp. Các câu đánh dấu sao được lưu trên thiết bị này.</p>
+ </div>
+ <div id="dialogues">
  <div id="talk-topics" role="group" aria-label="Chọn lớp"></div>
  <div class="talk-filters">
  <label id="talk-chapter-box">Chương<select id="talk-chapter"></select></label>
@@ -337,6 +350,7 @@
  <div class="talk-foot"><button id="talk-prev">← Câu trước</button><button id="talk-next">Câu sau →</button></div>
  </article>
  <p class="formula-note">Giọng đọc tổng hợp. Mỗi câu hỏi có một câu trả lời gợi ý.</p>
+ </div>
 </section>
 </main>
   <footer class="site-footer">
