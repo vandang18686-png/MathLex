@@ -23,6 +23,7 @@
     b.setAttribute('aria-pressed',String(playing));
     b.setAttribute('aria-label',b.dataset.label.replace(/^Nghe/,playing?'Tạm dừng':'Nghe'));
   }
+  window.addEventListener('practice-open',stop);
   function stop(){
     player.pause();
     if(pausedButton)indicate(pausedButton,false);
@@ -76,10 +77,11 @@
     const audio=node('div','','read-controls');
     for(const v of ['us','uk']){
       const name=v==='us'?'Anh–Mỹ':'Anh–Anh';
-      const b=button('▶  '+name,()=>play(r,v,b));
+      const b=button('▶  '+name,()=>{voice=v;play(r,v,b)});
       b.setAttribute('aria-label','Nghe '+name+' • '+r.en);
       audio.append(b);
     }
+    audio.append(speaking.button(r.en,v=>path(r,v),()=>voice));
     const ipa=node('details','');
     ipa.append(node('summary','Phiên âm IPA'),node('p','US  /'+r.us+'/'),node('p','UK  /'+r.uk+'/'));
     el.append(head,notation(r),en,node('p',r.vi),audio,ipa);

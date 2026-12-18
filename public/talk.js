@@ -1441,6 +1441,7 @@ function filter(){
 }
 const player=mathSound.player();
 let index=0,active=null,paused=null;
+window.addEventListener('practice-open',stop);
 function stop(){
  player.pause();
  if(active){active.textContent='▶ Nghe';active.setAttribute('aria-pressed','false')}
@@ -1479,6 +1480,7 @@ function show(){
   b.onclick=()=>play(index*2+k,b);
   head.append(el('strong',k?'Học sinh':'Giáo viên'),b);
   const phrase=el('p',row[1+k*2]);phrase.lang='en';
+  head.append(speaking.button(phrase.textContent,v=>'talk-audio/'+v+'/'+(index*2+k)+'.mp3?v=12',()=>$('voice').value));
   box.append(head,phrase,el('p',row[2+k*2]));
   $('turns').append(box);
  }

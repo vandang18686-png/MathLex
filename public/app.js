@@ -86,7 +86,7 @@
     const key = `${entry.id}-${field}`;
     const isPlaying = active === key;
     const label = `${isPlaying ? 'Dừng phát' : 'Nghe'} ${field === 'term' ? 'thuật ngữ' : 'ví dụ của'} ${entry.term}`;
-    return `<button type="button" class="audio-button" data-audio="${field}" data-id="${entry.id}" aria-label="${escape(label)}" aria-pressed="${isPlaying}" title="${audioTitle(field)}">${icon(isPlaying ? 'pause' : 'speaker')}</button>`;
+    return `<span class="sp-actions"><button type="button" class="audio-button" data-audio="${field}" data-id="${entry.id}" aria-label="${escape(label)}" aria-pressed="${isPlaying}" title="${audioTitle(field)}">${icon(isPlaying ? 'pause' : 'speaker')}</button><button type="button" class="sp-mic" data-practice="${field}" data-id="${entry.id}" title="Luyện nói" aria-label="Luyện nói · ${escape(entry[field])}">${speaking.mic}</button></span>`;
   }
 
   function card(entry) {
@@ -162,14 +162,22 @@
       const entry = lookup.get(button.dataset.id);
       const field = button.dataset.audio;
       const playing = active === `${entry.id}-${field}`;
-      button.title = audioTitle(field);
-      if(button.getAttribute('aria-pressed')===String(playing))continue;
       button.setAttribute('aria-pressed', String(playing));
       button.setAttribute('aria-label', `${playing ? 'Dừng phát' : 'Nghe'} ${field === 'term' ? 'thuật ngữ' : 'ví dụ của'} ${entry.term}`);
+      button.title = audioTitle(field);
+      if(button.getAttribute('aria-pressed')===String(playing))continue;
       button.innerHTML = icon(playing ? 'pause' : 'speaker');
     }
   }
 
+  document.addEventListener('click',event=>{
+    const button=event.target.closest('[data-practice]');
+    if(!button)return;
+    const entry=lookup.get(button.dataset.id),field=button.dataset.practice;
+    const file=(field==='term'?entry.termAudio:entry.exampleAudio).split('/').pop();
+    speaking.open(entry[field],v=>'audio-v2/'+v+'/'+file+'?v=math3',voice.value);
+  });
+  window.addEventListener('practice-open',()=>{player.pause();audioDone()});
   function audioDone() {
     active = null;
     updateAudioButtons();
