@@ -85,3 +85,12 @@ for(const v of ["us","uk"]){
  const clips=new Set(readdirSync(join(root,"public","teach-audio",v)));
  for(let i=0;i<300;i++)if(!clips.has(i+".mp3"))throw new Error("Missing teacher clip "+v+" "+i);
 }
+
+for(let i=0;i<16;i++){
+ const run=spawnSync('tar',['-xzf',join(root,'audio-packs','lecture'+i+'.tar.gz'),'-C',join(root,'public')],{encoding:'utf8'});
+ if(run.status!==0)throw new Error(run.stderr);
+}
+for(const voice of ['us','uk']){
+ const clips=new Set(readdirSync(join(root,'public','lesson-audio',voice)));
+ for(let i=0;i<120;i++)if(!clips.has(i+'.mp3'))throw new Error('Missing rehearsal '+voice+' '+i);
+}

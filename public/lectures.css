@@ -1,0 +1,63 @@
+#classroom #tc-switch{display:grid;grid-template-columns:auto auto auto}
+#classroom #lesson-mode:not([aria-pressed=true]){color:#00695f}
+.ls-menu,.ls-tools,.ls-top,.ls-buttons,.ls-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.ls-menu{align-items:flex-end;margin:18px 0}
+.ls-menu label{display:grid;gap:7px;flex:1;min-width:0;font-size:14px;font-weight:600}
+#rehearse .ls-menu select{width:100%;min-width:0;text-overflow:ellipsis}
+#ls-sheet,#ls-wrap aside{border-radius:20px;background:white;border:1px solid #d7e6eb;padding:clamp(16px,2.1vw,30px)}
+#ls-sheet{box-shadow:0 6px 24px #102e4908}
+.ls-top,.ls-actions{justify-content:space-between}
+#ls-title{margin:5px 0 0;font-size:clamp(21px,2.1vw,29px);letter-spacing:-.035em}
+#ls-name,#ls-phase,#ls-wrap strong{color:#00695e;font-weight:700}
+#ls-name{font-size:15px}
+#ls-method p{margin:10px 0;padding:14px;background:#f0f7fc;line-height:1.55;border-radius:10px}#ls-goal{font-size:15px;color:#46596f;line-height:1.5;margin:10px 0}
+.ls-tools label{display:flex;gap:6px;align-items:center;font-weight:600;font-size:14px}
+.ls-tools input{width:18px;height:18px;accent-color:#007969}
+#ls-steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:18px 0;scroll-margin-top:18px}
+#rehearse #ls-steps button{padding:5px;background:#edf4f6;border:1px solid transparent;font:600 14px Inter,sans-serif}
+#rehearse #ls-steps button:is([aria-current=step],:hover),#rehearse #ls-next,#rehearse #ls-save{background:#006e61;color:white}
+.ls-columns,#ls-wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+#ls-figure{background:#f3fbf9;border-radius:16px;padding:16px;align-self:start;text-align:center;border:1px solid #daeeea}
+#ls-given{font-weight:600;margin:0 0 12px;font-size:16px}
+#ls-svg svg{width:100%;max-width:490px;display:block;margin:auto}
+#ls-words{color:#25655f;margin-top:10px;font-size:14px}
+#ls-script{padding-top:8px;line-height:1.5}
+#ls-script p{margin:8px 0 14px;overflow-wrap:anywhere}
+#ls-script p[lang=en]{font-size:clamp(19px,1.6vw,23px);letter-spacing:-.02em;font-weight:600}
+#ls-script p[lang=vi]{color:#435b6c}
+#ls-script #ls-pupil p[lang=en]{font-size:18px}
+#rehearse .ls-buttons button.sp-mic{width:auto;flex:0 0 auto;gap:6px;background:#eaf0ff;color:#26488a;border-color:transparent}
+#rehearse .ls-buttons button.sp-mic:hover{color:white;background:#284886}
+#ls-reply{border-top:1px solid #cee1e5;margin-top:19px;padding:15px 0}
+#rehearse summary{color:#00695e;font-weight:600;cursor:pointer;font-size:15px}
+.ls-actions{margin-top:17px;border-top:1px solid #dfe9ed;padding-top:17px}
+#ls-wrap{margin-top:16px;gap:16px}
+#ls-wrap aside{line-height:1.6;padding:20px 24px;font-size:15px}
+#ls-wrap aside:first-child{background:#fff9ed;border-color:#f6e6cb}
+#ls-wrap aside:first-child strong{color:#92470c}
+#ls-wrap p{margin:6px 0}
+#ls-error{color:#972f16}
+@media(max-width:940px){
+.ls-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#ls-steps span{display:none}
+.ls-columns{gap:14px}
+#ls-figure{padding:10px}
+}
+@media(max-width:760px){
+.ls-columns,#ls-wrap{grid-template-columns:minmax(0,1fr)}
+#classroom #tc-switch{grid-template-columns:1fr 1.5fr 1fr;width:100%;gap:2px}
+#classroom #tc-switch button{font-size:clamp(12px,3vw,14px);line-height:1.2;padding:5px 2px;white-space:normal}
+#rehearse .ls-menu label{grid-column:1/-1}
+#rehearse .ls-menu{margin:12px 0}
+#rehearse button,#rehearse select{font-size:14px;padding:8px}
+.ls-tools{gap:6px}
+#rehearse .ls-tools select,.ls-tools label{font-size:12px;padding-inline:4px;min-width:0}
+#ls-steps{gap:4px;margin:12px 0}
+#ls-figure{padding:11px 6px}
+#ls-svg svg{max-width:355px}
+#ls-words,#ls-given{font-size:13px}
+#ls-script{padding:0}
+#ls-goal{font-size:14px}
+#rehearse .ls-actions button{font-size:13px}
+#ls-wrap aside{padding:15px}
+}
