@@ -17,7 +17,7 @@
   <script defer src="challenge.js?v=8"></script>
 <link rel="stylesheet" href="math.css?v=math4"><link rel="stylesheet" href="formula.css?v=8">
 <script defer src="formula-data.js"></script>
-<script defer src="formula.js?v=13"></script><link rel="stylesheet" href="talk.css?v=12"><script defer src="talk.js?v=13"></script><link rel="stylesheet" href="study-fit.css?v=10"><style>button[aria-busy=true]{cursor:progress}button[aria-busy=true]::after{content:"";display:inline-block;width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:soundSpin .7s linear infinite}@keyframes soundSpin{to{transform:rotate(360deg)}}</style><link rel="stylesheet" href="teaching.css?v=14"><script defer src="teaching-data.js?v=14"></script><script defer src="teaching.js?v=14"></script><link rel="stylesheet" href="design.css?v=15"><script defer src="design.js?v=15"></script></head>
+<script defer src="formula.js?v=13"></script><link rel="stylesheet" href="talk.css?v=12"><script defer src="talk.js?v=13"></script><link rel="stylesheet" href="study-fit.css?v=10"><style>button[aria-busy=true]{cursor:progress}button[aria-busy=true]::after{content:"";display:inline-block;width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:soundSpin .7s linear infinite}@keyframes soundSpin{to{transform:rotate(360deg)}}</style><link rel="stylesheet" href="teaching.css?v=14"><script defer src="teaching-data.js?v=14"></script><script defer src="teaching.js?v=14"></script><link rel="stylesheet" href="design.css?v=15"><script defer src="design.js?v=15"></script><link rel="stylesheet" href="studio.css?v=16"><script defer src="studio.js?v=16"></script></head>
 <body>
   <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4 4"/></symbol>
@@ -203,10 +203,10 @@
     <section class="container challenge" id="challenge" aria-labelledby="challenge-title" hidden>
       <div class="challenge-heading"><span class="quiz-tag">LUYỆN TẬP　/　TOÁN 10 · 11 · 12</span>
         <h2 id="challenge-title">Thử thách Toán bằng tiếng Anh</h2>
-        <p>Đọc đề tiếng Anh, xem lời giải và làm lại các câu sai sau mỗi lượt.</p>
+        <p>Chọn mức độ, giải từng câu và xem lại những câu chưa đúng.</p>
       </div>
       <form class="challenge-sheet challenge-setup" id="challenge-setup">
-        <div class="challenge-setting">
+        <div class="quiz-config"><h3>Chọn nội dung</h3><div class="challenge-setting">
           <label for="challenge-grade">Khối lớp</label>
           <select id="challenge-grade">
             <option value="">Cả 3 khối</option>
@@ -236,9 +236,9 @@
           <label for="challenge-length">Số câu mỗi lượt</label>
           <select id="challenge-length"></select>
         </div>
-        <div class="challenge-start">
+        </div><div class="challenge-start"><h3>Lượt làm bài</h3><div id="round-size"></div><div id="round-detail"></div>
           <p id="challenge-available" role="status"></p>
-          <button id="challenge-start" class="study-button challenge-primary" type="submit">Bắt đầu thử thách</button>
+          <button id="challenge-start" class="study-button challenge-primary" type="submit">Bắt đầu thử thách →</button>
         </div>
       </form>
       <div class="challenge-sheet" id="challenge-runner" hidden>
@@ -288,12 +288,12 @@
   <section id="formulas" class="container" aria-labelledby="formula-title" hidden>
   <div class="formula-head">
     <div><p>TOÁN THPT　/　200 CÔNG THỨC</p><h1 id="formula-title">Đọc công thức</h1>
-    <div>Nghe mẫu và chọn công thức đúng. Cuối lượt, em có thể nghe và luyện lại riêng các câu sai.</div></div>
+    <div>Nghe giọng Anh–Mỹ hoặc Anh–Anh rồi đọc theo.</div></div>
     <button id="listen-test">Luyện nghe →</button>
   </div>
-  <div class="formula-tools">
+  <div class="formula-tools"><div class="formula-find">
     <input id="formula-search" type="search" placeholder="Tìm x², vectơ, derivative…" aria-label="Tìm công thức">
-    <select id="formula-topic" aria-label="Chủ đề"><option value="">Tất cả chủ đề</option></select>
+    </div><select id="formula-topic" aria-label="Chủ đề"><option value="">Tất cả chủ đề</option></select>
     <select id="formula-speed" aria-label="Tốc độ đọc"><option value="1">Tốc độ 1×</option><option value=".75">Chậm 0,75×</option></select>
     <button id="formula-stars" aria-pressed="false">☆ Đã lưu (0)</button>
   </div>
@@ -321,7 +321,7 @@
  <p class="formula-note">Giọng đọc tổng hợp. Các câu đánh dấu sao được lưu trên thiết bị này.</p>
  </div>
  <div id="dialogues">
- <div id="talk-topics" role="group" aria-label="Chọn lớp"></div>
+ <details id="talk-config" open><summary>Tùy chọn hội thoại</summary><div id="talk-topics" role="group" aria-label="Chọn lớp"></div>
  <div class="talk-filters">
  <label id="talk-chapter-box">Chương<select id="talk-chapter"></select></label>
  <label><span id="talk-lesson-label">Bài học</span><select id="talk-lesson"></select></label>
@@ -334,7 +334,7 @@
  <label><input type="checkbox" id="talk-translation" checked> Tiếng Việt</label>
  <label><input type="checkbox" id="talk-practice"> Tự trả lời</label>
  </div>
- <article class="talk-panel" id="talk-panel">
+ </details><article class="talk-panel" id="talk-panel">
  <div id="talk-step" aria-live="polite"></div>
  <div id="talk-turns"></div>
  <div id="talk-error" role="alert"></div>
@@ -352,3 +352,4 @@
   <audio id="player" preload="none"></audio>
 </body>
 </html>
+

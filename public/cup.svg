@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 230"><defs>
+<linearGradient id="a" x2=".3" y2="1"><stop stop-color="#a3ffea"/><stop offset="1" stop-color="#15bda4"/></linearGradient>
+<linearGradient id="b" x2=".8" y2="1"><stop stop-color="#fff6b0"/><stop offset=".52" stop-color="#ffc451"/><stop offset="1" stop-color="#fa862a"/></linearGradient>
+<linearGradient id="c" x2="1" y2="1"><stop stop-color="#478a98"/><stop offset="1" stop-color="#081d38"/></linearGradient>
+<linearGradient id="d" x2=".5" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#d1f1ed"/></linearGradient>
+<path id="spark" d="M0-12Q2-1 11 0Q2 2 0 12Q-2 2-11 0Q-2-1 0-12" fill="#ffd779"/>
+</defs>
+<ellipse cx="219" cy="115" rx="184" ry="71" transform="rotate(-13 219 115)" fill="none" stroke="#9af4e2" stroke-width="1.5" stroke-dasharray="5 7" opacity=".55"/>
+<use href="#spark" x="91" y="55"/><use href="#spark" x="363" y="157"/>
+<circle cx="84" cy="171" r="5" fill="#5bedc9"/><circle cx="362" cy="40" r="4" fill="#ffc362"/>
+<g font-family="Georgia,serif" font-style="italic" font-size="29" fill="#a2f1dd"><text x="28" y="120" transform="rotate(-15 28 120)">π</text><text x="380" y="101" transform="rotate(12 380 101)">∑</text></g>
+<ellipse cx="226" cy="207" rx="113" ry="10" fill="#062337" opacity=".35"/><path d="M163 50H99Q100 121 178 122M274 50H339Q337 121 259 122" stroke="#ef9831" fill="none" stroke-width="14" stroke-linejoin="round"/>
+<path d="M160 46H99Q100 117 178 118M274 46H339Q337 117 259 118" stroke="#ffdb7d" fill="none" stroke-width="7"/>
+<path d="M207 135L231 135Q231 161 257 178H179Q207 161 207 135" fill="url(#b)"/>
+<path d="M147 33H291Q290 145 219 148Q148 145 147 33" fill="url(#b)"/>
+<rect x="138" y="24" width="162" height="17" rx="8" fill="url(#b)"/>
+<path d="M162 49Q165 111 198 131" stroke="#fff7b1" opacity=".8" fill="none" stroke-width="7" stroke-linecap="round"/>
+<path d="M219 53L229 74 253 77 236 94 240 117 219 106 198 117 202 94 185 77 209 74Z" fill="#e08c1f"/>
+<path d="M219 49L229 70 253 73 236 90 240 113 219 102 198 113 202 90 185 73 209 70Z" fill="#fffae5"/>
+<rect x="159" y="172" width="120" height="29" rx="6" fill="url(#c)" stroke="#72dfc3" stroke-width="3"/><rect x="184" y="180" width="70" height="13" rx="3" fill="url(#b)"/>
+<path d="M146 204H292" stroke="#34cbb5" stroke-width="9" stroke-linecap="round"/>
+<g fill="none" stroke-width="5"><path d="M69 84l12 9m227 58 9 15M119 143l-5 12M314 22l8-10" stroke="#61e7c3"/><path d="M117 18l5 11M341 125l12-7M138 166l-14 9" stroke="#ffad56"/></g></svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 230"><defs>
+<linearGradient id="a" x2=".3" y2="1"><stop stop-color="#a3ffea"/><stop offset="1" stop-color="#15bda4"/></linearGradient>
+<linearGradient id="b" x2=".8" y2="1"><stop stop-color="#fff6b0"/><stop offset=".52" stop-color="#ffc451"/><stop offset="1" stop-color="#fa862a"/></linearGradient>
+<linearGradient id="c" x2="1" y2="1"><stop stop-color="#478a98"/><stop offset="1" stop-color="#081d38"/></linearGradient>
+<linearGradient id="d" x2=".5" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#d1f1ed"/></linearGradient>
+<path id="spark" d="M0-12Q2-1 11 0Q2 2 0 12Q-2 2-11 0Q-2-1 0-12" fill="#ffd779"/>
+</defs>
+<ellipse cx="219" cy="115" rx="184" ry="71" transform="rotate(-13 219 115)" fill="none" stroke="#9af4e2" stroke-width="1.5" stroke-dasharray="5 7" opacity=".55"/>
+<use href="#spark" x="91" y="55"/><use href="#spark" x="363" y="157"/>
+<circle cx="84" cy="171" r="5" fill="#5bedc9"/><circle cx="362" cy="40" r="4" fill="#ffc362"/>
+<g font-family="Georgia,serif" font-style="italic" font-size="29" fill="#a2f1dd"><text x="28" y="120" transform="rotate(-15 28 120)">π</text><text x="380" y="101" transform="rotate(12 380 101)">∑</text></g>
+<ellipse cx="226" cy="207" rx="113" ry="10" fill="#062337" opacity=".35"/><g transform="rotate(-7 220 110)">
+<rect x="125" y="80" width="188" height="112" rx="17" fill="#0ba991"/>
+<rect x="125" y="74" width="188" height="110" rx="17" fill="url(#d)"/>
+<path d="M151 98H282M151 161H281" stroke="#a6d5cc" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="218" y="143" fill="#113c53" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="39">x² + y²</text>
+<path d="M109 136V115A110 96 0 0 1 329 115V136" fill="none" stroke="#0b253e" stroke-width="25"/>
+<path d="M109 120V110A110 96 0 0 1 329 110V120" fill="none" stroke="url(#a)" stroke-width="18"/>
+<path d="M144 41Q214 -15 292 41" stroke="#dbfff4" fill="none" stroke-width="4" stroke-linecap="round"/>
+<g id="ear" transform="rotate(-11 116 148)"><rect x="90" y="114" width="49" height="76" rx="23" fill="url(#b)"/><rect x="117" y="107" width="29" height="85" rx="13" fill="url(#c)" stroke="#0a2d43" stroke-width="3"/><path d="M99 134V161" stroke="#fff2ad" stroke-width="5" stroke-linecap="round"/></g>
+<use href="#ear" transform="translate(438 0) scale(-1 1)"/></g></svg>

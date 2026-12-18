@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 230"><defs>
+<linearGradient id="a" x2=".3" y2="1"><stop stop-color="#a3ffea"/><stop offset="1" stop-color="#15bda4"/></linearGradient>
+<linearGradient id="b" x2=".8" y2="1"><stop stop-color="#fff6b0"/><stop offset=".52" stop-color="#ffc451"/><stop offset="1" stop-color="#fa862a"/></linearGradient>
+<linearGradient id="c" x2="1" y2="1"><stop stop-color="#478a98"/><stop offset="1" stop-color="#081d38"/></linearGradient>
+<linearGradient id="d" x2=".5" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#d1f1ed"/></linearGradient>
+<path id="spark" d="M0-12Q2-1 11 0Q2 2 0 12Q-2 2-11 0Q-2-1 0-12" fill="#ffd779"/>
+</defs>
+<ellipse cx="219" cy="115" rx="184" ry="71" transform="rotate(-13 219 115)" fill="none" stroke="#9af4e2" stroke-width="1.5" stroke-dasharray="5 7" opacity=".55"/>
+<use href="#spark" x="91" y="55"/><use href="#spark" x="363" y="157"/>
+<circle cx="84" cy="171" r="5" fill="#5bedc9"/><circle cx="362" cy="40" r="4" fill="#ffc362"/>
+<g font-family="Georgia,serif" font-style="italic" font-size="29" fill="#a2f1dd"><text x="28" y="120" transform="rotate(-15 28 120)">π</text><text x="380" y="101" transform="rotate(12 380 101)">∑</text></g>
+<ellipse cx="226" cy="207" rx="113" ry="10" fill="#062337" opacity=".35"/><g transform="rotate(-7 182 95)">
+<path d="M104 41H251Q277 41 277 67V123Q277 145 251 145H164L110 174 118 145Q82 145 82 120V66Q82 41 104 41" fill="#159784"/>
+<path d="M104 34H251Q277 34 277 60V116Q277 138 251 138H164L110 167 118 138Q82 138 82 113V59Q82 34 104 34" fill="url(#d)"/>
+<text x="178" y="102" font-family="Georgia,serif" font-style="italic" font-size="49" text-anchor="middle" fill="#103b55">f(x)</text></g>
+<g transform="rotate(7 274 154)">
+<path d="M218 100H330Q353 100 353 123V161Q353 182 333 182L341 207 298 182H218Q197 182 197 161V122Q197 100 218 100" fill="#06736b"/>
+<path d="M218 94H330Q353 94 353 117V155Q353 176 333 176L341 201 298 176H218Q197 176 197 155V116Q197 94 218 94" fill="url(#a)"/>
+<path d="M228 131v10m16-19v27m16-41v52m16-39v27m16-35v42m16-30v18m16-12v6" stroke="#08495a" stroke-width="7" stroke-linecap="round"/></g>
+<circle cx="304" cy="50" r="30" fill="url(#b)"/><path d="M291 51l9 9 18-22" stroke="#553916" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
