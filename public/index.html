@@ -11,13 +11,13 @@
   <script defer src="entries.js"></script>
   <script defer src="curriculum.js"></script>
   <script defer src="vectors.js"></script>
-  <script defer src="sound.js?v=11"></script><script defer src="app.js?v=11"></script>
+  <script defer src="sound.js?v=12"></script><script defer src="app.js?v=11"></script>
   <script defer src="challenge-data.js"></script>
   <script defer src="lesson-questions.js"></script>
   <script defer src="challenge.js?v=8"></script>
 <link rel="stylesheet" href="math.css?v=math4"><link rel="stylesheet" href="formula.css?v=8">
 <script defer src="formula-data.js"></script>
-<script defer src="formula.js?v=11"></script><link rel="stylesheet" href="talk.css?v=9"><script defer src="talk.js?v=11"></script><link rel="stylesheet" href="study-fit.css?v=10"><style>button[aria-busy=true]{cursor:progress}button[aria-busy=true]::after{content:"";display:inline-block;width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:soundSpin .7s linear infinite}@keyframes soundSpin{to{transform:rotate(360deg)}}</style></head>
+<script defer src="formula.js?v=11"></script><link rel="stylesheet" href="talk.css?v=12"><script defer src="talk.js?v=12"></script><link rel="stylesheet" href="study-fit.css?v=10"><style>button[aria-busy=true]{cursor:progress}button[aria-busy=true]::after{content:"";display:inline-block;width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:soundSpin .7s linear infinite}@keyframes soundSpin{to{transform:rotate(360deg)}}</style></head>
 <body>
   <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4 4"/></symbol>
@@ -316,15 +316,21 @@
   <p class="formula-note">Phiên âm tham khảo được tạo tự động. Một số công thức có nhiều cách đọc đúng. Giả sử các biểu thức đều xác định.</p>
 </section>
 <section id="classroom" class="container" hidden aria-labelledby="talk-title">
- <div class="formula-head"><div><p>TIẾNG ANH TRONG LỚP TOÁN</p><h1 id="talk-title">Giao tiếp toán học</h1><div>Nghe câu hỏi, tự trả lời rồi đối chiếu với câu mẫu.</div></div></div>
- <div id="talk-topics" role="group" aria-label="Chủ đề hội thoại"></div>
+ <div class="formula-head"><div><p>200 HỘI THOẠI　 /　 TOÁN 10 · 11 · 12</p><h1 id="talk-title">Giao tiếp toán học</h1><div>Nghe câu hỏi, tự trả lời rồi đối chiếu với câu mẫu.</div></div></div>
+ <div id="talk-topics" role="group" aria-label="Chọn lớp"></div>
+ <div class="talk-filters">
+ <label id="talk-chapter-box">Chương<select id="talk-chapter"></select></label>
+ <label><span id="talk-lesson-label">Bài học</span><select id="talk-lesson"></select></label>
+ <label>Tìm trong nhóm đã chọn<input type="search" id="talk-query" placeholder="Ví dụ: vectơ, probability…" autocomplete="off"></label>
+ </div>
+ <p id="talk-empty" role="status" hidden>Không tìm thấy hội thoại phù hợp. <button id="talk-clear">Xóa tìm kiếm</button></p>
  <div class="talk-options">
  <select id="talk-voice" aria-label="Giọng đọc"><option value="us">Anh–Mỹ</option><option value="uk">Anh–Anh</option></select>
  <select id="talk-speed" aria-label="Tốc độ đọc"><option value="1">Tốc độ 1×</option><option value=".75">Chậm 0,75×</option></select>
  <label><input type="checkbox" id="talk-translation" checked> Tiếng Việt</label>
  <label><input type="checkbox" id="talk-practice"> Tự trả lời</label>
  </div>
- <article class="talk-panel">
+ <article class="talk-panel" id="talk-panel">
  <div id="talk-step" aria-live="polite"></div>
  <div id="talk-turns"></div>
  <div id="talk-error" role="alert"></div>

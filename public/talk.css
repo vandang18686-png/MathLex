@@ -35,3 +35,14 @@
 #talk-step div,#talk-step span{display:block;font-weight:400;margin-top:5px;line-height:1.45;color:#40586a}
 #talk-step div{font-weight:600;color:#112e49}
 #classroom:has(#talk-translation:not(:checked)) #talk-step span{display:none}
+
+.talk-filters{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.talk-filters label{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;min-width:0;flex:1 1 220px;font-size:13px;font-weight:650}
+.talk-filters select,#talk-query{width:100%;min-width:0;text-overflow:ellipsis}
+#talk-query{min-height:44px;border:1px solid var(--rule);border-radius:11px;background:white;padding:8px 12px;font-size:16px;color:var(--ink)}
+#talk-empty{margin:16px 0}
+#talk-step{line-height:1.5}
+#talk-panel{scroll-margin-top:12px}
+#classroom #talk-topics button{display:flex;align-items:center;justify-content:center;gap:8px}
+#talk-topics small{font-size:12px;padding:3px 7px;background:#e5f3ef;color:#075648;border-radius:20px}
+@media(max-width:580px){.talk-filters{gap:8px}.talk-filters label{flex-basis:100%}#classroom .talk-filters select{font-size:15px}}
