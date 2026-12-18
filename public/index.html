@@ -17,7 +17,7 @@
   <script defer src="challenge.js?v=8"></script>
 <link rel="stylesheet" href="math.css?v=math4"><link rel="stylesheet" href="formula.css?v=8">
 <script defer src="formula-data.js"></script>
-<script defer src="formula.js?v=13"></script><link rel="stylesheet" href="talk.css?v=12"><script defer src="talk.js?v=13"></script><link rel="stylesheet" href="study-fit.css?v=10"><style>button[aria-busy=true]{cursor:progress}button[aria-busy=true]::after{content:"";display:inline-block;width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:soundSpin .7s linear infinite}@keyframes soundSpin{to{transform:rotate(360deg)}}</style><link rel="stylesheet" href="teaching.css?v=14"><script defer src="teaching-data.js?v=14"></script><script defer src="teaching.js?v=14"></script></head>
+<script defer src="formula.js?v=13"></script><link rel="stylesheet" href="talk.css?v=12"><script defer src="talk.js?v=13"></script><link rel="stylesheet" href="study-fit.css?v=10"><style>button[aria-busy=true]{cursor:progress}button[aria-busy=true]::after{content:"";display:inline-block;width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:soundSpin .7s linear infinite}@keyframes soundSpin{to{transform:rotate(360deg)}}</style><link rel="stylesheet" href="teaching.css?v=14"><script defer src="teaching-data.js?v=14"></script><script defer src="teaching.js?v=14"></script><link rel="stylesheet" href="design.css?v=15"><script defer src="design.js?v=15"></script></head>
 <body>
   <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4 4"/></symbol>
@@ -43,30 +43,21 @@
         <a href="#flashcards" id="study-link"><svg class="icon" aria-hidden="true"><use href="#study-icon"/></svg>Thẻ ghi nhớ</a>
         <a href="#formulas" id="formula-link"><span aria-hidden="true" class="sigma">∑</span>Đọc công thức</a>
         <a href="#challenge" id="challenge-link"><svg class="icon" aria-hidden="true"><use href="#challenge-icon"/></svg>Thử thách</a>
-        <a href="#classroom" id="talk-link">Giao tiếp</a>
-      <button id="saved-link" aria-pressed="false">Từ đã lưu (<span id="saved-count">0</span>)</button></div></nav><header class="masthead container"><svg class="art" aria-hidden="true" viewBox="0 0 490 327" xmlns="http://www.w3.org/2000/svg">
-<defs><pattern id="g" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" stroke="#a3fff0" opacity=".14" fill="none"/></pattern><linearGradient id="page"><stop stop-color="#faffff"/><stop offset="1" stop-color="#a8dcd9"/></linearGradient></defs>
-<rect width="490" height="327" fill="url(#g)"/>
-<g transform="rotate(-8 245 180)"><path d="M43 158L210 121 428 162 414 267 226 300 46 248Z" fill="#007869" stroke="#52dec3" stroke-width="4"/>
-<path d="M53 150L227 206 418 153V255L225 289 53 238Z" fill="#8cbfbf"/>
-<path d="M53 150Q158 122 228 183L225 281Q157 224 53 230Z" fill="url(#page)"/>
-<path d="M228 183Q311 123 418 153V246Q303 224 225 281Z" fill="#effffc"/>
-<path d="M78 172Q143 160 198 192M78 188Q143 176 198 208M78 204Q143 192 160 215M264 218Q313 191 393 199M264 234Q313 207 393 215" fill="none" stroke="#99c9cb" stroke-width="4"/>
-<path d="M306 240L337 234V289L321 279 305 296Z" fill="#ff984f"/></g>
-<g fill="none" stroke="#52dec3" stroke-width="3"><path d="M105 134H399l-10 -6m10 6-10 6M235 211V22l-6 10m6-10 6 10"/><path d="M139 43Q235 309 331 43" stroke="#ff984f" stroke-width="7" stroke-linecap="round"/><circle cx="291" cy="131" r="7" fill="#ff984f" stroke="white"/></g>
-<g fill="white" font-family="Georgia" font-style="italic" font-size="22"><text x="405" y="120">x</text><text x="211" y="32">y</text><text x="351" y="65">f(x)</text><text x="55" y="94" fill="#52dec3" font-size="40">∑</text></g></svg>
+        <a href="#classroom" id="talk-link"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 14a3 3 0 0 1-3 3H9l-6 4V6a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3ZM7 8h9M7 12h6"/></svg>Giao tiếp</a>
+      <button id="saved-link" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#bookmark-icon"/></svg> Từ đã lưu (<span id="saved-count">0</span>)</button></div></nav><header class="masthead container"><img class="art" src="atlas.svg" alt="" width="580" height="330">
       <div class="container mast-inner">
         <div>
-          <h1>Thuật ngữ Toán<br> <span>Anh - Việt</span></h1>
-          <p>Lớp 10–12 · <strong id="total-count">644</strong> thuật ngữ, <strong id="lesson-count">79</strong> bài học</p>
+          <h1>Thuật ngữ Toán <span>Anh–Việt</span></h1>
+          <p><span class="scope">Lớp 10–12</span> <strong id="total-count">644</strong> thuật ngữ <i>·</i> <strong id="lesson-count">79</strong> bài học</p>
         </div>
         <form id="search-form" role="search">
           <label class="sr-only" for="query">Tra cứu thuật ngữ</label>
           <div class="search-box">
             <svg class="icon" aria-hidden="true"><use href="#search-icon"/></svg>
-            <input id="query" type="search" placeholder="Nhập từ tiếng Anh hoặc Việt" autocomplete="off">
+            <input id="query" type="search" placeholder="Tìm từ Anh hoặc Việt…" autocomplete="off">
             <button class="lookup">Tra cứu →</button>
           </div>
+        <div class="quick"><span>Thử tìm</span><button type="button">vector</button><button type="button">đạo hàm</button><button type="button">xác suất</button></div>
         </form>
       </div>
     </header>
@@ -210,7 +201,7 @@
       <noscript>Bật JavaScript để học với thẻ ghi nhớ.</noscript>
     </section>
     <section class="container challenge" id="challenge" aria-labelledby="challenge-title" hidden>
-      <div class="challenge-heading">
+      <div class="challenge-heading"><span class="quiz-tag">LUYỆN TẬP　/　TOÁN 10 · 11 · 12</span>
         <h2 id="challenge-title">Thử thách Toán bằng tiếng Anh</h2>
         <p>Đọc đề tiếng Anh, xem lời giải và làm lại các câu sai sau mỗi lượt.</p>
       </div>
